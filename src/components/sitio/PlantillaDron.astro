@@ -10,6 +10,7 @@ import Migas from './Migas.astro';
 import Preguntas from './Preguntas.astro';
 import Formulario from './Formulario.astro';
 import EscenaDron from './EscenaDron.astro';
+import VideoYoutube from './VideoYoutube.astro';
 import type { NombreEscenaDron } from '../../lib/escenas-dron';
 import { HUB_DRON, type ContenidoDron } from '../../data/servicios/dron-local';
 import { CIFRAS, PROVEEDOR, SITE } from '../../data/negocio';
@@ -72,6 +73,22 @@ const planos = ['plano-1', 'plano-2', 'plano-3'] as NombreEscenaDron[];
         <dl class="datos">{d.datos.map((x) => <div><dt>{x.k}</dt><dd>{x.v}</dd></div>)}</dl>
       </div>
     </section>
+
+    <!-- VÍDEO GRABADO EN EL MUNICIPIO -->
+    {d.video?.propio && (
+      <section class="seccion" id="video-grabado" aria-labelledby="grabado-titulo">
+        <div class="contenedor grabado">
+          <VideoYoutube video={d.video.video} estructurados sizes="(min-width: 1280px) 760px, (min-width: 960px) 60vw, 92vw" />
+          <div class="grabado__texto">
+            <p class="antetitulo">Grabado por nosotros</p>
+            <h2 id="grabado-titulo">Vídeo con dron en {d.video.video.lugar}, {n}</h2>
+            <p>{d.video.texto}</p>
+            <ul class="grabado__planos">{d.video.video.vemos.map((x) => <li><Icono nombre="check" tamano={18} /> {x}</li>)}</ul>
+            <Boton href="#presupuesto" variante="secundario">Quiero un vídeo así</Boton>
+          </div>
+        </div>
+      </section>
+    )}
 
     {d.diseno.orden.map((b, k) => (
       <>
@@ -140,6 +157,19 @@ const planos = ['plano-1', 'plano-2', 'plano-3'] as NombreEscenaDron[];
                 <Boton href="#presupuesto" variante="claro">Quiero mi vídeo aéreo</Boton>
               </div>
               <div class="marco"><EscenaDron slug={d.slug} escena="montaje" alt={`Montaje de vídeo aéreo de ${n} en horizontal y vertical`} /></div>
+            </div>
+          </section>
+        )}
+
+        {b === 'video' && d.video && !d.video.propio && (
+          <section class="seccion" aria-labelledby="muestra-titulo">
+            <div class="contenedor grabado grabado--muestra">
+              <VideoYoutube video={d.video.video} sizes="(min-width: 960px) 560px, 92vw" />
+              <div class="grabado__texto">
+                <p class="antetitulo">Grabado por nosotros</p>
+                <h2 id="muestra-titulo">Un vuelo cerca de {n}: {d.video.video.lugar}, {d.video.video.municipio}</h2>
+                <p>{d.video.texto}</p>
+              </div>
             </div>
           </section>
         )}
@@ -559,6 +589,53 @@ const planos = ['plano-1', 'plano-2', 'plano-3'] as NombreEscenaDron[];
   }
   .entrega :global(.icono) {
     color: var(--platano);
+  }
+
+  /* Vídeo grabado */
+  .grabado {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .grabado__texto {
+    display: grid;
+    gap: 1rem;
+  }
+  .grabado__texto > p:not(.antetitulo) {
+    color: var(--tinta-2);
+    line-height: 1.7;
+  }
+  .grabado h2 {
+    font-size: clamp(1.8rem, 1.3rem + 1.9vw, 2.9rem);
+  }
+  .grabado--muestra h2 {
+    font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.2rem);
+  }
+  .grabado__planos {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+  .grabado__planos li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .grabado__planos :global(.icono) {
+    color: var(--acento);
+  }
+  .grabado__texto :global(.boton) {
+    justify-self: start;
+  }
+  @media (min-width: 960px) {
+    .grabado {
+      grid-template-columns: 1.6fr 1fr;
+      gap: 3rem;
+    }
+    .grabado--muestra {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   /* Presupuesto */

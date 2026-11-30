@@ -62,6 +62,10 @@ export const audiovisual: ContenidoServicio = {
     ],
   },
   casos: ['juan-alcaraz', 'murcia-production'],
+  videos: {
+    titulo: 'Así volamos: cuatro vídeos con dron',
+    entradilla: 'Puerto Rey, Macenas y Cala Cristal, en el Levante almeriense, y una salida a Bolonia. Grabados en 4K por nosotros.',
+  },
   enlaces: {
     titulo: 'Grabación con dron, por municipio',
     items: [

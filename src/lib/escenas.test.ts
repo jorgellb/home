@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { escena, ESCENAS } from './escenas';
 import { dibujarEscenaPueblo } from './escenas-pueblos';
@@ -12,6 +13,7 @@ import { contenidoTecnologia, contenidoZona } from '../data/servicios/programado
 import { dibujarEscenaDron, ESCENAS_DRON, type NombreEscenaDron } from './escenas-dron';
 import { DRON, fichaDron } from '../data/dron';
 import { contenidoDron } from '../data/servicios/dron-local';
+import { VIDEOS_DRON } from '../data/dron/videos';
 
 /* Las ilustraciones isométricas sustituyen a las fotos y a los SVG hechos a
    mano de las landings antiguas: si una escena deja de generarse, la página
@@ -181,5 +183,19 @@ describe('grabación con dron por municipio', () => {
         vistos.add(t);
       }
     }
+  });
+});
+
+describe('vídeos con dron', () => {
+  it('apuntan a municipios reales y ninguno enseña dos muestras', () => {
+    const slugs = new Set(pueblos.map((p) => p.slug));
+    const usados = VIDEOS_DRON.flatMap((v) => [...(v.slug ? [v.slug] : []), ...Object.keys(v.cerca)]);
+    for (const s of usados) expect(slugs.has(s), s).toBe(true);
+    expect(new Set(usados).size).toBe(usados.length);
+  });
+
+  it('tienen sus miniaturas', () => {
+    for (const v of VIDEOS_DRON)
+      for (const f of ['.jpg', '-640.avif', '-1280.avif', '-640.webp', '-1280.webp']) expect(existsSync(`public/imagenes/dron/${v.imagen}${f}`), v.imagen + f).toBe(true);
   });
 });

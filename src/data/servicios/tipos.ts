@@ -46,6 +46,9 @@ export interface ContenidoServicio {
   /** Ids de src/data/proyectos.ts. */
   casos?: string[];
 
+  /** Galería de vídeos con dron (src/data/dron/videos.ts). */
+  videos?: { titulo: string; entradilla: string };
+
   preguntas: { q: string; a: string }[];
 
   /** Slugs de src/data/navegacion.ts SERVICIOS. */

@@ -12,6 +12,7 @@ import Puntos from './Puntos.astro';
 import Guia from './Guia.astro';
 import Pasos from './Pasos.astro';
 import Casos from './Casos.astro';
+import VideosDron from './VideosDron.astro';
 import Preguntas from './Preguntas.astro';
 import LlamadaFinal from './LlamadaFinal.astro';
 import type { ContenidoServicio } from '../../data/servicios/tipos';
@@ -120,7 +121,9 @@ const jsonLd = {
     </section>
   )}
 
-  <section class="seccion seccion--blanca" aria-labelledby="preguntas-titulo">
+  {d.videos && <VideosDron {...d.videos} blanca={!!d.casos?.length} />}
+
+  <section class:list={['seccion', { 'seccion--blanca': !d.videos }]} aria-labelledby="preguntas-titulo">
     <div class="contenedor dos-columnas">
       <Encabezado id="preguntas-titulo" antetitulo="Preguntas frecuentes" titulo="Lo que suelen preguntarnos" />
       <Preguntas preguntas={d.preguntas} />

@@ -9,6 +9,7 @@ import { oficial } from '../municipios-oficiales';
 import { BASE, territorioDe } from '../territorio';
 import { getPuebloIT, HUB_IT } from '../servicios-it';
 import { DRON, cercanosDron } from '../dron';
+import { videoDe } from '../dron/videos';
 import { AEROPUERTO, COSTA, ESPACIO_PROTEGIDO, kmEntre } from '../dron/espacios';
 import type { DronLocal } from '../dron/tipos';
 
@@ -28,6 +29,7 @@ export interface ContenidoDron {
   /** Diseño propio: portada, orden de los bloques, rejilla de planos y luz. */
   diseno: { portada: 'lado' | 'inverso' | 'centro' | 'tarjeta'; orden: Bloque[]; planos: 'rejilla' | 'zigzag' | 'protagonista'; luz: Luz };
   texto: DronLocal;
+  video: ReturnType<typeof videoDe>;
   datos: { k: string; v: string }[];
   vecinos: { href: string; nombre: string; km: number }[];
   enlaces: { href: string; nombre: string; d: string }[];
@@ -187,6 +189,7 @@ export function contenidoDron(p: Pueblo): ContenidoDron {
       luz: luzDe(s),
     },
     texto,
+    video: videoDe(p.slug),
     datos,
     vecinos: cercanosDron(p.slug, 8).map((v, k) => ({ href: `${HUB_DRON}${v.pueblo.slug}/`, nombre: anclaDron(v.pueblo.slug, v.pueblo.nombre, k), km: v.km })),
     enlaces: [
