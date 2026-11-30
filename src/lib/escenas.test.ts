@@ -6,6 +6,9 @@ import { escenasDe, fichaEscena, WEB_LOCAL } from '../data/pueblos-web';
 import { RECETAS } from '../data/pueblos-web/recetas';
 import { titulares, tituloSeo } from '../data/pueblos-web/titulares';
 import { PUEBLOS_WEB } from '../data/pueblos-indexables';
+import { dibujarEscenaProg, ESCENAS_PROG, type NombreEscenaProg } from './escenas-programador-local';
+import { fichaProg, PROG_LOCAL, TECS_LOCALES } from '../data/programador-local';
+import { contenidoTecnologia, contenidoZona } from '../data/servicios/programador-local';
 
 /* Las ilustraciones isométricas sustituyen a las fotos y a los SVG hechos a
    mano de las landings antiguas: si una escena deja de generarse, la página
@@ -32,7 +35,11 @@ describe('escenas isométricas', () => {
     for (const nombre of ESCENAS) {
       const { html } = escena(nombre, { independiente: true });
       expect(html).toContain('xmlns="http://www.w3.org/2000/svg"');
-      expect(html).toMatch(/<defs><style>[^<]*@keyframes iso-flota/);
+      expect(html).toMatch(/<defs><style>/);
+      // Cada animación usada lleva su regla y sus fotogramas, y ninguna de más.
+      for (const c of ['iso-flota', 'iso-sube', 'iso-crece', 'iso-parpadeo', 'iso-balanceo', 'iso-aparece']) {
+        expect(html.includes(`@keyframes ${c}`), `${nombre}/${c}`).toBe(new RegExp(`class="${c}"`).test(html));
+      }
       // Un & suelto rompe el SVG cuando se sirve como imagen.
       expect(html).not.toMatch(/&(?!amp;|lt;|gt;|quot;|#)/);
     }
@@ -86,5 +93,46 @@ describe('landings de diseño web', () => {
 
   it('el título cabe en el resultado de Google', () => {
     for (const p of pueblos) expect(`${tituloSeo(p.slug, p.nombre)} | Platanito Rico`.length, p.slug).toBeLessThanOrEqual(62);
+  });
+});
+
+describe('páginas locales de programación', () => {
+  const slugs = Object.keys(PROG_LOCAL);
+
+  it('hay 24 municipios con las ocho tecnologías y un negocio distinto en cada una', () => {
+    expect(slugs).toHaveLength(24);
+    for (const slug of slugs) {
+      const negocios = TECS_LOCALES.map((t) => PROG_LOCAL[slug].tec[t].negocio.toLowerCase());
+      expect(new Set(negocios).size, slug).toBe(8);
+    }
+  });
+
+  it('todas las escenas son distintas y válidas', () => {
+    const vistas = new Map<string, string>();
+    for (const tec of [...TECS_LOCALES, 'zona' as const])
+      for (const slug of slugs)
+        for (const nombre of Object.keys(ESCENAS_PROG) as NombreEscenaProg[]) {
+          const { html } = dibujarEscenaProg(nombre, fichaProg(tec, slug), true);
+          expect(html, `${tec}/${slug}/${nombre}`).not.toMatch(/NaN|undefined/);
+          expect(html).not.toMatch(/&(?!amp;|lt;|gt;|quot;|#)/);
+          const dibujo = nombre + html.replace(/i[0-9a-z]+-[a-z]+\d+/g, '');
+          expect(vistas.get(dibujo), `${tec}/${slug}/${nombre}`).toBeUndefined();
+          vistas.set(dibujo, `${tec}/${slug}`);
+        }
+  });
+
+  it('dos H1 distintos, título que cabe y descripción única', () => {
+    const textos = new Set<string>();
+    for (const slug of slugs)
+      for (const d of [contenidoZona(slug), ...TECS_LOCALES.map((t) => contenidoTecnologia(t, slug))]) {
+        expect(d.h1).not.toBe(d.h1Desarrollo);
+        expect(d.h1).toContain(d.nombre);
+        expect(d.h1Desarrollo).toContain(d.nombre);
+        expect(`${d.seo.title} | Platanito Rico`.length, d.seo.title).toBeLessThanOrEqual(67);
+        for (const t of [d.seo.title, d.seo.description]) {
+          expect(textos.has(t), t).toBe(false);
+          textos.add(t);
+        }
+      }
   });
 });

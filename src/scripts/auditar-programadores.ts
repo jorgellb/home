@@ -9,7 +9,7 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const DIST = 'dist/client';
+const DIST = existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
 const RAIZ = ['programador-web', 'desarrollo-aplicaciones-moviles'];
 /* Por encima de esto, dos páginas dicen prácticamente lo mismo. No es una
    norma de Google: es el umbral interno a partir del cual conviene mirarlas.
@@ -61,7 +61,7 @@ const entre = (html: string, re: RegExp): string => (html.match(re)?.[1] ?? '').
 
 function leer(archivo: string, sitemap: Set<string>): Pagina {
   const html = readFileSync(archivo, 'utf8');
-  const ruta = '/' + archivo.replace(`${DIST}/`, '').replace(/index\.html$/, '');
+  const ruta = '/' + archivo.split('\\').join('/').replace(`${DIST}/`, '').replace(/index\.html$/, '');
   /* El cuerpo se acota a <main> si existe; si no, se quitan cabecera y pie. */
   const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1]
     ?? html.replace(/<header[\s\S]*?<\/header>/gi, '').replace(/<footer[\s\S]*?<\/footer>/gi, '');
@@ -82,7 +82,7 @@ function leer(archivo: string, sitemap: Set<string>): Pagina {
     /* Se comprueba sobre el HTML completo, no sobre `main`: la navegación vive
        fuera del contenido. Faltaba en las 152 páginas del clúster y no lo vio
        ninguna comprobación, porque ninguna miraba si estaba. */
-    tieneMenu: /<header[\s>]/i.test(html) && html.includes('cdm-barra__menu'),
+    tieneMenu: /<header[\s>]/i.test(html) && html.includes('data-cabecera'),
     tienePie: /<\/footer>/i.test(html),
     cuerpo: texto,
     enlacesInternos: [...main.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]),
@@ -135,7 +135,9 @@ for (const p of paginas) {
   if (noindex && !p.robots.includes('follow')) {
     errores.push(`${p.ruta}: noindex sin follow, corta el enlazado interno.`);
   }
-  if (p.h1.length !== 1) errores.push(`${p.ruta}: tiene ${p.h1.length} H1 y debe tener uno.`);
+  /* Las locales llevan dos H1 por decisión del cliente (30-11-2026). */
+  const h1Esperados = municipioDe(p.ruta) ? 2 : 1;
+  if (p.h1.length !== h1Esperados) errores.push(`${p.ruta}: tiene ${p.h1.length} H1 y debe tener ${h1Esperados}.`);
   if (!p.canonical) errores.push(`${p.ruta}: sin canonical.`);
   else if (!p.canonical.endsWith(p.ruta)) {
     errores.push(`${p.ruta}: canonical apunta a ${p.canonical}.`);

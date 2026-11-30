@@ -236,6 +236,14 @@ export const ISO_CSS = String.raw`/* ── Ilustración isométrica ───�
     animation: iso-latido var(--dur, 3s) ease-in-out infinite;
     animation-delay: var(--retraso, 0s);
   }
+  .iso-encaja {
+    animation: iso-encaja var(--dur, 5s) cubic-bezier(0.5, 0, 0.2, 1) infinite;
+    animation-delay: var(--retraso, 0s);
+  }
+  .iso-teclea {
+    animation: iso-teclea 11s linear infinite;
+    animation-delay: var(--retraso, 0s);
+  }
   .iso-turno {
     opacity: 0;
     animation: iso-turno 9s linear infinite;
@@ -253,6 +261,16 @@ export const ISO_CSS = String.raw`/* ── Ilustración isométrica ───�
   .iso-turno ~ .iso-turno {
     display: none;
   }
+}
+@keyframes iso-encaja {
+  0%, 20% { transform: translateY(-46px); opacity: 0.4; }
+  45%, 88% { transform: none; opacity: 1; }
+  100% { transform: translateY(-46px); opacity: 0.4; }
+}
+@keyframes iso-teclea {
+  0%, 3% { opacity: 0; transform: translateX(-4px); }
+  7%, 88% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; }
 }
 @keyframes iso-turno {
   0% { opacity: 0; transform: translateY(5px); }
@@ -275,3 +293,51 @@ export const ISO_CSS = String.raw`/* ── Ilustración isométrica ───�
   50% { transform: scale(1.25); opacity: .5; }
 }
 `;
+
+/* ── CSS mínimo por escena ────────────────────────────────────────────
+   Cada SVG independiente lleva solo las reglas de las clases que usa y sus
+   @keyframes: de 5,4 KB a 1-2 KB en las dos mil ilustraciones. */
+
+const MINI = ISO_CSS.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim();
+
+/** Parte un CSS en bloques de primer nivel: [selector, cuerpo]. */
+function bloques(css: string): [string, string][] {
+  const salida: [string, string][] = [];
+  let nivel = 0;
+  let inicio = 0;
+  let apertura = 0;
+  for (let i = 0; i < css.length; i++) {
+    if (css[i] === '{' && nivel++ === 0) apertura = i;
+    else if (css[i] === '}' && --nivel === 0) {
+      salida.push([css.slice(inicio, apertura).trim(), css.slice(apertura + 1, i).trim()]);
+      inicio = i + 1;
+    }
+  }
+  return salida;
+}
+
+const BLOQUES = bloques(MINI);
+
+export function cssPara(marcado: string): string {
+  const usadas = new Set([...marcado.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(' ')));
+  const sirve = (selector: string) =>
+    selector.split(',').some((s) => {
+      const clases = [...s.matchAll(/\.(iso-[a-z-]+)/g)].map((m) => m[1]);
+      return clases.every((c) => usadas.has(c));
+    });
+  let css = '';
+  const claves: [string, string][] = [];
+  for (const [selector, cuerpo] of BLOQUES) {
+    if (selector.startsWith('@keyframes')) claves.push([selector, cuerpo]);
+    else if (selector.startsWith('@media')) {
+      const dentro = bloques(cuerpo).filter(([s]) => sirve(s)).map(([s, c]) => `${s}{${c}}`).join('');
+      if (dentro) css += `${selector}{${dentro}}`;
+    } else if (sirve(selector)) css += `${selector}{${cuerpo}}`;
+  }
+  for (const [selector, cuerpo] of claves) {
+    const nombre = selector.replace('@keyframes', '').trim();
+    const usados = [...css.matchAll(/animation(?:-name)?: ?([a-z-]+)/g)].map((m) => m[1]);
+    if (usados.includes(nombre)) css += `${selector}{${cuerpo}}`;
+  }
+  return css;
+}

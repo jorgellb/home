@@ -1,0 +1,817 @@
+---
+/* Página local de programación: tecnología × pueblo y zona. Dos H1 («Programador
+   X en [Pueblo]» y «Desarrollo X a medida en [Pueblo]»), un encargo de ejemplo
+   propio y cuatro escenas propias por página. */
+import Sitio from '../../layouts/Sitio.astro';
+import Boton from './Boton.astro';
+import Icono from './Icono.astro';
+import IconoIso from './IconoIso.astro';
+import Migas from './Migas.astro';
+import Casos from './Casos.astro';
+import Preguntas from './Preguntas.astro';
+import Formulario from './Formulario.astro';
+import EscenaProgramador from './EscenaProgramador.astro';
+import EscenaPueblo from './EscenaPueblo.astro';
+import type { ContenidoProgramador } from '../../data/servicios/programador-local';
+import type { FichaDestacada } from '../../data/fichas-destacadas';
+import { COLOR_TEC } from '../../lib/maquinas';
+import { PROVEEDOR, SITE } from '../../data/negocio';
+import { CONTACTO } from '../../data/navegacion';
+
+interface Props {
+  datos: ContenidoProgramador;
+  noindex?: boolean;
+  ficha?: FichaDestacada;
+}
+const { datos: d, noindex = false, ficha } = Astro.props;
+const n = d.nombre;
+const url = `${SITE}${d.ruta}`;
+const color = COLOR_TEC[d.tec];
+const whatsapp = `${CONTACTO.whatsapp}?text=${encodeURIComponent(`Hola, necesito un programador (${d.etiqueta}) en ${n}`)}`;
+const migas = [
+  { nombre: 'Programador web', href: '/programador-web/' },
+  ...(d.tipo === 'tec' ? [{ nombre: d.etiqueta, href: d.hub.href }] : []),
+  { nombre: n },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#servicio`,
+    name: d.h1,
+    alternateName: d.h1Desarrollo,
+    serviceType: d.tipo === 'tec' ? `Desarrollo con ${d.etiqueta}` : 'Desarrollo web a medida',
+    description: d.seo.description,
+    url,
+    image: `${SITE}/iso/programador/${d.tec}/${d.slug}/heroe.svg`,
+    /* Un solo proveedor, con su sede en Vera: no se declara un negocio por pueblo. */
+    provider: PROVEEDOR,
+    areaServed: { '@type': 'City', name: n, containedInPlace: { '@type': 'AdministrativeArea', name: 'Provincia de Almería' } },
+  },
+];
+---
+
+<Sitio title={ficha ? ficha.title : d.seo.title} description={ficha ? ficha.description : d.seo.description} canonical={url} noindex={noindex} type="service" jsonLd={jsonLd}>
+  <div style={`--tec:${color}`}>
+    <!-- PORTADA · primer H1 -->
+    <section class="portada luces-portada">
+      <div class="contenedor portada__rejilla">
+        <div class="portada__texto">
+          <Migas items={migas} />
+          <h1>{d.h1}</h1>
+          <p class="portada__sub">{d.subtitulo.replace(/\.$/, '')}</p>
+          {d.parrafos[0] && <p class="entradilla">{d.parrafos[0]}</p>}
+          {ficha?.entradilla.map((p) => <p class="entradilla">{p}</p>)}
+          <div class="portada__acciones">
+            <Boton href="#contacto">Cuéntame tu caso</Boton>
+            <Boton href={whatsapp} variante="secundario" icono="whatsapp" externo>WhatsApp</Boton>
+          </div>
+          <ul class="confianza">
+            <li><Icono nombre="llave" tamano={16} /> Código y accesos a tu nombre</li>
+            <li><Icono nombre="usuario" tamano={16} /> Hablas con quien programa</li>
+          </ul>
+        </div>
+        <div class="portada__escena fondo-iso">
+          <EscenaProgramador tec={d.tec} slug={d.slug} escena="heroe" alt={`${d.etiqueta} trabajando para empresas de ${n}, ilustración isométrica`} prioridad />
+        </div>
+      </div>
+    </section>
+
+    <!-- ENCARGO DE EJEMPLO -->
+    {d.ejemplo && (
+      <section class="seccion seccion--blanca" aria-labelledby="encargo-titulo">
+        <div class="contenedor">
+          <div class="cabeza">
+            <p class="antetitulo">Ejemplo de encargo</p>
+            <h2 id="encargo-titulo">{d.t.encargo}</h2>
+          </div>
+          <div class="encargo">
+            <div class="llamada-voz" data-aparece>
+              <p class="llamada-voz__quien">{d.ejemplo.negocio}</p>
+              <blockquote>«{d.ejemplo.encargo.replace(/^[«"]|[»"]$/g, '')}»</blockquote>
+              <p class="llamada-voz__nota">Es un ejemplo, no un cliente concreto.</p>
+            </div>
+            <ol class="pasos">
+              {d.ejemplo.solucion.map((s, i) => (
+                <li data-aparece style={`transition-delay:${i * 80}ms`}><span aria-hidden="true">{i + 1}</span><p>{s}</p></li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+    )}
+    {d.encargos.length > 0 && (
+      <section class="seccion seccion--blanca" aria-labelledby="encargos-titulo">
+        <div class="contenedor">
+          <div class="cabeza">
+            <p class="antetitulo">Encargos</p>
+            <h2 id="encargos-titulo">{d.t.encargo}</h2>
+            {d.parrafos.slice(1).map((p) => <p>{p}</p>)}
+          </div>
+          <ul class="encargos">
+            {d.encargos.map((e, i) => (
+              <li class="tarjeta-hover" data-aparece style={`transition-delay:${(i % 2) * 80}ms`}>
+                <IconoIso nombre={(['codigo', 'capas', 'servidor', 'chispa'] as const)[i % 4]} tono={(['verde', 'platano', 'tinta', 'verde'] as const)[i % 4]} tamano={56} />
+                <div><h3>{e.t}</h3><p>{e.d}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <!-- RECORRIDO -->
+    <section class="seccion" aria-labelledby="recorrido-titulo">
+      <div class="contenedor">
+        <div class="cabeza">
+          <p class="antetitulo">El recorrido</p>
+          <h2 id="recorrido-titulo">{d.t.recorrido}</h2>
+          <ol class="etapas">{d.flujo.map((f) => <li>{f}</li>)}</ol>
+        </div>
+        <div class="escenas-duo">
+          <div data-aparece><EscenaProgramador tec={d.tec} slug={d.slug} escena="antes" alt={`Antes y después de automatizar con ${d.etiqueta} en ${n}`} /></div>
+          <div data-aparece><EscenaProgramador tec={d.tec} slug={d.slug} escena="recorrido" alt={`Recorrido del dato: ${d.flujo.join(', ')}`} /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESARROLLO · segundo H1 -->
+    <section class="desarrollo" aria-labelledby="desarrollo-titulo">
+      <div class="contenedor desarrollo__rejilla">
+        <div class="desarrollo__texto">
+          <p class="antetitulo antetitulo--claro">Programación a medida</p>
+          <h1 id="desarrollo-titulo">{d.h1Desarrollo}</h1>
+          {d.desarrollo.map((t) => <p>{t}</p>)}
+          <pre class="codigo" tabindex="0" aria-label="Fragmento de código de ejemplo"><code>{d.codigo.join('\n')}</code></pre>
+        </div>
+        <div class="desarrollo__escena"><EscenaProgramador tec={d.tec} slug={d.slug} escena="editor" alt={`Editor con código de ${d.etiqueta} para un encargo de ${n}`} /></div>
+      </div>
+    </section>
+
+    {ficha && (
+      <section class="seccion seccion--blanca" aria-labelledby="informe-titulo">
+        <div class="contenedor">
+          <div class="cabeza">
+            <p class="antetitulo">Informe</p>
+            <h2 id="informe-titulo">{ficha.informe.titulo}</h2>
+            <p>{ficha.informe.lead}</p>
+          </div>
+          <ol class="informe">
+            {ficha.informe.pasos.map((x) => (
+              <li><h3>{x.pregunta}</h3><p>{x.porque}</p><p class="informe__mide"><b>Cómo se mide.</b> {x.comoSeMide}</p></li>
+            ))}
+          </ol>
+          <p class="informe__cierre">{ficha.informe.cierre}</p>
+          <h3 class="subtitulo">{ficha.ejemplo.titulo}</h3>
+          <p class="texto">{ficha.ejemplo.situacion}</p>
+          <ol class="pasos pasos--ancho">
+            {ficha.ejemplo.pasos.map((x, i) => <li><span aria-hidden="true">{i + 1}</span><p><b>{x.etiqueta}.</b> {x.texto}</p></li>)}
+          </ol>
+          <p class="texto">{ficha.ejemplo.resultado}</p>
+          <p class="aviso">{ficha.ejemplo.aviso}</p>
+          <h3 class="subtitulo">Decisiones que tomamos, y por qué</h3>
+          <ul class="encargos">
+            {ficha.decisiones.map((x) => <li class="sin-icono"><div><h4>{x.titulo}</h4><p>{x.texto}</p></div></li>)}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <!-- CUÁNDO NO -->
+    {d.noConviene && (
+      <section class="seccion seccion--compacta" aria-labelledby="no-titulo">
+        <div class="contenedor no">
+          <div>
+            <p class="antetitulo">Con criterio</p>
+            <h2 id="no-titulo">{d.t.noConviene}</h2>
+            <p>{d.noConviene}</p>
+          </div>
+          <div>
+            <p class="no__titulo">Lo que sí hacemos con {d.etiqueta}</p>
+            <ul class="etiquetas">{d.servicios.map((s) => <li>{s}</li>)}</ul>
+            <p><a class="enlace" href={d.hub.href}>{d.hub.texto} <Icono nombre="flecha" tamano={16} /></a></p>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {d.casos.length > 0 && (
+      <section class="seccion seccion--blanca" aria-labelledby="casos-titulo">
+        <div class="contenedor">
+          <div class="cabeza"><p class="antetitulo">Hecho aquí</p><h2 id="casos-titulo">Trabajos publicados en {n}</h2></div>
+          <Casos ids={d.casos} />
+        </div>
+      </section>
+    )}
+
+    <!-- OTRAS -->
+    <section class="seccion seccion--blanca" aria-labelledby="otras-titulo">
+      <div class="contenedor">
+        <div class="cabeza"><p class="antetitulo">{n}</p><h2 id="otras-titulo">{d.t.otras}</h2></div>
+        <ul class="otras">
+          {d.otras.map((o) => <li><a href={o.href} class="tarjeta-hover"><b>{o.nombre}</b><span>{o.d}</span><Icono nombre="flecha" tamano={18} /></a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- CERCA -->
+    <section class="seccion" aria-labelledby="cerca-titulo">
+      <div class="contenedor duo">
+        <div class="duo__texto">
+          <p class="antetitulo">{d.comarca}</p>
+          <h2 id="cerca-titulo">{d.t.cerca}</h2>
+          <ul class="vecinos">{d.vecinos.map((v) => <li><a href={v.href}><span>{v.nombre}</span><b>{v.km} km</b></a></li>)}</ul>
+          {d.enlaces.length > 0 && (
+            <ul class="vecinos">{d.enlaces.map((e) => <li><a href={e.href}><span>{e.nombre}<small>{e.d}</small></span></a></li>)}</ul>
+          )}
+        </div>
+        <div data-aparece><EscenaPueblo slug={d.slug} escena="mapa" alt={`Mapa isométrico de ${n} y su entorno`} /></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="seccion seccion--blanca" aria-labelledby="faq-titulo">
+      <div class="contenedor faq">
+        <div><p class="antetitulo">FAQ</p><h2 id="faq-titulo">{d.t.faq}</h2></div>
+        <Preguntas preguntas={ficha ? [...d.preguntas, ...ficha.faq] : d.preguntas} />
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="seccion contacto" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contenedor contacto__rejilla">
+        <div class="contacto__texto">
+          <p class="antetitulo">Hablemos</p>
+          <h2 id="contacto-titulo">{d.tipo === 'tec' ? `¿Buscas programador ${d.etiqueta === 'IA generativa' ? 'de IA' : d.etiqueta} en ${n}?` : `Cuéntame qué tienes montado en ${n}`}</h2>
+          <p class="entradilla">Qué programa usáis y qué se hace hoy a mano. Con eso suele bastar para decirte si tiene arreglo.</p>
+          <ul class="canales">
+            <li><a href={CONTACTO.telefonoHref}><IconoIso nombre="telefono" tono="verde" tamano={46} /><span><b>{CONTACTO.telefono}</b></span></a></li>
+            <li><a href={whatsapp} target="_blank" rel="noopener"><IconoIso nombre="whatsapp" tono="platano" tamano={46} /><span><b>WhatsApp</b></span></a></li>
+          </ul>
+        </div>
+        <div class="contacto__caja"><Formulario servicio="programador" boton="Enviar" mensajePlaceholder={`Qué tenéis montado en ${n}, qué falla o qué os falta.`} /></div>
+      </div>
+    </section>
+
+    <nav class="barra" aria-label="Contacto rápido">
+      <a href={CONTACTO.telefonoHref}><Icono nombre="telefono" tamano={20} /> Llamar</a>
+      <a href={whatsapp} target="_blank" rel="noopener"><Icono nombre="whatsapp" tamano={20} /> WhatsApp</a>
+      <a href="#contacto" class="barra__principal">Mi caso</a>
+    </nav>
+  </div>
+</Sitio>
+
+<style>
+  .portada {
+    padding-block: clamp(1.25rem, 0.8rem + 1.6vw, 2.5rem) clamp(2.5rem, 2rem + 3vw, 4rem);
+    overflow: hidden;
+  }
+  .portada__rejilla {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .portada__texto {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .portada h1 {
+    font-size: clamp(2.4rem, 1.4rem + 4.2vw, 4.8rem);
+    overflow-wrap: anywhere;
+  }
+  .portada__sub {
+    font-size: var(--t-xl);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--verde);
+  }
+  .portada__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .confianza {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.3rem;
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .confianza li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .confianza :global(.icono) {
+    color: var(--verde);
+  }
+  .portada__escena {
+    width: 100%;
+    max-width: 760px;
+    justify-self: center;
+  }
+  @media (min-width: 1000px) {
+    .portada__rejilla {
+      grid-template-columns: 0.92fr 1.08fr;
+    }
+    .portada__escena {
+      margin-right: -4rem;
+      width: calc(100% + 4rem);
+    }
+  }
+
+  .cabeza {
+    display: grid;
+    gap: 1rem;
+    max-width: 56rem;
+    margin-bottom: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  }
+  .cabeza h2,
+  .duo h2,
+  .faq h2,
+  .contacto h2,
+  .no h2 {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+  }
+  .cabeza > p:not(.antetitulo) {
+    color: var(--tinta-2);
+    line-height: 1.7;
+  }
+
+  /* Encargo */
+  .encargo {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .llamada-voz {
+    display: grid;
+    align-content: center;
+    gap: 1rem;
+    padding: clamp(1.5rem, 1rem + 2.4vw, 2.75rem);
+    border-radius: calc(var(--radio-l) * 1.2);
+    color: #fff;
+    background:
+      radial-gradient(70% 80% at 100% 0%, color-mix(in srgb, var(--tec) 70%, transparent), transparent 75%),
+      var(--tinta);
+  }
+  .llamada-voz__quien {
+    justify-self: start;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    background: var(--platano);
+    color: var(--tinta);
+    font-size: var(--t-s);
+    font-weight: 750;
+  }
+  .llamada-voz blockquote {
+    margin: 0;
+    font-size: var(--t-xl);
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+  .llamada-voz__nota {
+    font-size: var(--t-xs);
+    color: #c9ccc2;
+  }
+  .pasos {
+    list-style: none;
+    display: grid;
+    gap: 0.8rem;
+  }
+  .pasos li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: 1.2rem 1.35rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--fondo);
+  }
+  .pasos li > span {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 12px;
+    background: var(--platano);
+    box-shadow: 0 3px 0 #d39c12;
+    font-weight: 800;
+  }
+  .pasos p {
+    color: var(--tinta-2);
+    line-height: 1.6;
+  }
+  @media (min-width: 960px) {
+    .encargo {
+      grid-template-columns: 1fr 1.1fr;
+    }
+    .pasos--ancho {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .encargos {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .encargos li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.1rem;
+    padding: 1.5rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--fondo);
+  }
+  .encargos .sin-icono {
+    grid-template-columns: 1fr;
+  }
+  .encargos p {
+    margin-top: 0.4rem;
+    color: var(--tinta-2);
+  }
+  @media (min-width: 900px) {
+    .encargos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Recorrido */
+  .etapas {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    counter-reset: etapa;
+  }
+  .etapas li {
+    position: relative;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--linea-2);
+    background: var(--superficie);
+    font-weight: 700;
+    font-size: var(--t-s);
+  }
+  .etapas li + li::before {
+    content: '';
+    position: absolute;
+    left: -1.55rem;
+    top: 50%;
+    width: 1.1rem;
+    border-top: 2px dashed var(--tec);
+  }
+  @media (max-width: 640px) {
+    .etapas {
+      gap: 0.5rem;
+    }
+    .etapas li + li::before {
+      display: none;
+    }
+  }
+  .escenas-duo {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+  }
+  @media (min-width: 900px) {
+    .escenas-duo {
+      grid-template-columns: 1fr 1.08fr;
+      gap: 2.5rem;
+    }
+  }
+
+  /* Desarrollo (segundo H1) */
+  .desarrollo {
+    padding-block: var(--seccion);
+    color: #fff;
+    background:
+      radial-gradient(60% 80% at 92% 8%, color-mix(in srgb, var(--tec) 75%, transparent), transparent 65%),
+      radial-gradient(50% 70% at 0% 100%, rgba(255, 207, 63, 0.14), transparent 70%),
+      #14160f;
+  }
+  .desarrollo__rejilla {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .desarrollo__texto {
+    display: grid;
+    gap: 1.2rem;
+    min-width: 0;
+  }
+  .desarrollo h1 {
+    font-size: clamp(2.2rem, 1.3rem + 3.2vw, 4rem);
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+  .desarrollo__texto > p:not(.antetitulo) {
+    color: #d8dbd0;
+    line-height: 1.7;
+  }
+  .codigo {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    border-radius: var(--radio);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(0, 0, 0, 0.35);
+    color: #cfe9dc;
+    font: 500 0.9rem/1.7 ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+  }
+  .desarrollo__escena {
+    padding: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+    border-radius: calc(var(--radio-l) * 1.2);
+    background: #fafaf7;
+  }
+  @media (min-width: 960px) {
+    .desarrollo__rejilla {
+      grid-template-columns: 1fr 1.05fr;
+      gap: 3.5rem;
+    }
+  }
+
+  /* Ficha destacada */
+  .informe {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .informe li {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.4rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--fondo);
+  }
+  .informe p,
+  .texto {
+    color: var(--tinta-2);
+    line-height: 1.7;
+  }
+  .texto {
+    max-width: 68ch;
+    margin-block: 1rem;
+  }
+  .informe__mide {
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--platano);
+  }
+  .informe__cierre {
+    margin-top: 1.25rem;
+    font-weight: 600;
+  }
+  .aviso {
+    padding: 1rem 1.2rem;
+    border-radius: var(--radio);
+    background: var(--platano-suave);
+    font-size: var(--t-s);
+  }
+  .subtitulo {
+    margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 1rem;
+    font-size: var(--t-2xl);
+  }
+
+  /* Cuándo no */
+  .no {
+    display: grid;
+    gap: 2rem;
+  }
+  .no > div {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+  .no p {
+    color: var(--tinta-2);
+    line-height: 1.7;
+  }
+  .no .no__titulo {
+    font-weight: 700;
+    color: var(--tinta);
+  }
+  @media (min-width: 960px) {
+    .no {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+    }
+  }
+  .etiquetas {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .etiquetas li {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--linea-2);
+    background: var(--superficie);
+    font-size: var(--t-s);
+    font-weight: 600;
+  }
+  .enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--verde);
+    font-weight: 700;
+  }
+
+  /* Otras */
+  .otras {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .otras a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 1rem;
+    align-items: center;
+    height: 100%;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--fondo);
+    text-decoration: none;
+  }
+  .otras span {
+    grid-column: 1;
+    font-size: var(--t-s);
+    color: var(--tenue);
+  }
+  .otras :global(.icono) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--verde);
+  }
+  @media (min-width: 700px) {
+    .otras {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1080px) {
+    .otras {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* Cerca */
+  .duo {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+  }
+  .duo__texto {
+    display: grid;
+    gap: 1.1rem;
+  }
+  @media (min-width: 960px) {
+    .duo {
+      grid-template-columns: 1fr 1.05fr;
+      gap: 3rem;
+    }
+  }
+  .vecinos {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .vecinos a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radio);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    font-size: var(--t-s);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .vecinos a:hover {
+    border-color: var(--verde);
+  }
+  .vecinos b {
+    flex: none;
+    color: var(--verde);
+    font-size: var(--t-xs);
+  }
+  .vecinos small {
+    display: block;
+    font-weight: 400;
+    color: var(--tenue);
+  }
+  @media (min-width: 640px) {
+    .vecinos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .faq {
+    display: grid;
+    gap: 2rem;
+  }
+  .faq h2 {
+    margin-top: 1rem;
+  }
+  @media (min-width: 960px) {
+    .faq {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+    }
+  }
+
+  .contacto {
+    background:
+      radial-gradient(50% 50% at 0% 20%, rgba(255, 207, 63, 0.18), transparent 70%),
+      var(--fondo);
+  }
+  .contacto__rejilla {
+    display: grid;
+    gap: 2rem;
+  }
+  .contacto__texto {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .canales {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .canales a {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    text-decoration: none;
+  }
+  .contacto__caja {
+    padding: clamp(1.4rem, 1rem + 2vw, 2.5rem);
+    border-radius: calc(var(--radio-l) * 1.2);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    box-shadow: 0 2px 0 var(--linea), 0 30px 60px -40px rgba(20, 22, 15, 0.4);
+  }
+  @media (min-width: 1000px) {
+    .contacto__rejilla {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 3.5rem;
+    }
+  }
+
+  .barra {
+    position: fixed;
+    inset-inline: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    z-index: 55;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    border-radius: 999px;
+    background: var(--tinta);
+    box-shadow: 0 16px 40px -12px rgba(20, 22, 15, 0.5);
+  }
+  .barra a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--t-s);
+    text-decoration: none;
+  }
+  .barra .barra__principal {
+    background: var(--platano);
+    color: var(--tinta);
+  }
+  @media (min-width: 900px) {
+    .barra {
+      display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    :global(.pie) {
+      padding-bottom: 5rem !important;
+    }
+  }
+</style>

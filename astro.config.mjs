@@ -17,7 +17,7 @@ import { evaluar } from './src/data/programador-gate.ts';
 const REVISADO = [
   ['/diseno-web/', '2026-11-30'],
   ['/informatica-empresas/', '2026-11-24'],
-  ['/programador-web/', '2026-11-24'],
+  ['/programador-web/', '2026-11-30'],
 ];
 const REVISION_GENERAL = '2026-11-24';
 

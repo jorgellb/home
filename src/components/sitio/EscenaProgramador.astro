@@ -1,0 +1,26 @@
+---
+/* Ilustración propia de una página local de programación (SVG independiente). */
+import { fichaProg } from '../../data/programador-local';
+import type { TecLocal } from '../../data/programador-local/tipos';
+import { dibujarEscenaProg, type NombreEscenaProg } from '../../lib/escenas-programador-local';
+
+interface Props {
+  tec: TecLocal | 'zona';
+  slug: string;
+  escena: NombreEscenaProg;
+  alt: string;
+  prioridad?: boolean;
+}
+const { tec, slug, escena, alt, prioridad = false } = Astro.props;
+const { ancho, alto } = dibujarEscenaProg(escena, fichaProg(tec, slug));
+---
+
+<img src={`/iso/programador/${tec}/${slug}/${escena}.svg`} alt={alt} width={ancho} height={alto} loading={prioridad ? 'eager' : 'lazy'} decoding="async" />
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

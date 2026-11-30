@@ -7,6 +7,8 @@
    `apps` no entra aquí: vive en /desarrollo-aplicaciones-moviles/ porque su
    intención no es "programador web". */
 import Sitio from '../../../layouts/Sitio.astro';
+import { PROG_LOCAL } from '../../../data/programador-local';
+import type { TecLocal } from '../../../data/programador-local/tipos';
 import Migas from '../../../components/sitio/Migas.astro';
 import Boton from '../../../components/sitio/Boton.astro';
 import Icono from '../../../components/sitio/Icono.astro';
@@ -201,9 +203,8 @@ const jsonLd = {
                   <small>{m.t.slug === 'vera' ? 'estudio' : m.t.kmDesdeBase !== null ? `${m.t.kmDesdeBase} km` : m.t.comarca}</small>
                 </span>
                 <span class="local__encaje">
-                  {m.v.encajes.length ? m.v.encajes.map((e) => e.sector.toLowerCase()).slice(0, 2).join(' · ') : m.t.comarca}
+                  {PROG_LOCAL[m.t.slug]?.tec[tecnologia as TecLocal]?.negocio ?? m.t.comarca}
                 </span>
-                {m.v.estado === 'index' && <span class="local__sello">Ficha completa</span>}
               </a>
             </li>
           ))}

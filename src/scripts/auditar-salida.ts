@@ -4,7 +4,7 @@
    - enlaces internos que no llevan a ninguna página ni redirección;
    - importes en euros fuera del blog (la web no publica precios);
    - páginas sin <title>, sin meta description, sin canonical o con un número de H1 distinto de uno
-     (las de /diseno-web/<pueblo>/ llevan dos por decisión del cliente);
+     (las de /diseno-web/<pueblo>/ y las locales de /programador-web/ llevan dos por decisión del cliente);
    - títulos, descripciones o primeros H1 repetidos entre páginas indexables;
    - enlaces a las secciones eliminadas en el rediseño.
    Uso: npm run check:links */
@@ -64,7 +64,7 @@ for (const fichero of paginas) {
   }
 
   const h1 = (texto.match(/<h1[\s>]/g) ?? []).length;
-  const esperados = /^\/diseno-web\/[^/]+\/$/.test(ruta) ? 2 : 1;
+  const esperados = /^\/(diseno-web\/[^/]+|programador-web\/(?!sectores\/)[^/]+\/[^/]+)\/$/.test(ruta) ? 2 : 1;
   if (h1 !== esperados) errores.push(`${ruta}: ${h1} elementos H1 (se esperaban ${esperados})`);
   if (!/<meta name="robots" content="noindex/.test(texto) && !es404) {
     for (const [clase, valor] of [

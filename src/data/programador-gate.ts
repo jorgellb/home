@@ -23,7 +23,7 @@ import { landingsManuales } from './landings-diseno-web';
 import { pueblos } from './pueblos-almeria';
 import { familiaDe } from './sectores';
 import { proyectos } from './proyectos';
-import { fichaDestacada } from './fichas-destacadas';
+import { PROG_LOCAL } from './programador-local';
 
 export type EstadoSeo = 'index' | 'noindex' | 'draft';
 
@@ -147,46 +147,21 @@ export function encajesDe(tecnologia: SlugTecnologia, municipio: string): Encaje
   return encajes;
 }
 
-/** Mínimo de encajes para que una página local se sostenga sola. Con menos, lo
- *  que queda tras quitar el molde son dos frases: eso es thin content. */
-const MINIMO_ENCAJES = 3;
-
 /* Qué hace indexable a una página local.
  *
- * Esto se ha reescrito tres veces siguiendo la medición, y esta es la versión
- * en la que la medición por fin sale bien.
+ * Historia: durante un tiempo estas páginas (tecnología × municipio) fueron
+ * noindex porque compartían el 90 % del texto y competían entre sí. El
+ * 30-11-2026 el cliente pidió indexarlas, y se reescribieron: cada cruce lleva
+ * ahora su encargo, su código, sus preguntas y sus escenas, escritos a mano en
+ * `programador-local/`. La regla es esa: con texto propio, se indexa; sin él,
+ * no existe.
  *
- * Durante un tiempo la respuesta fue «ninguna»: con 633 palabras por página,
- * 588 eran molde y 45 propias, y la similitud entre municipios se quedaba
- * entre el 80 % y el 85 %. Al estudiar a la competencia que sí posiciona se
- * vio que sus páginas rondan las 1.080 palabras y el 54-59 % de similitud, y
- * que su diferenciación venía sobre todo de una FAQ escrita para el sector
- * dominante de cada pueblo, más código postal y seis municipios vecinos.
- *
- * Aplicado aquí con nuestros propios datos —que son más ricos: 119 sectores
- * documentados frente a uno o dos suyos— las landings pasaron a 841 palabras
- * y la similitud cayó al 50-66 %. Es decir: por debajo del umbral y por debajo
- * de la competencia.
- *
- * Así que la regla vuelve a ser de contenido y no un interruptor: indexa la
- * landing que tenga materia propia suficiente, entendida como al menos dos
- * sectores del municipio que encajen con esa tecnología. Un caso real
- * entregado allí vale por sí solo, porque es la materia más fuerte que existe.
- *
- * El árbitro final no es este fichero: es `npm run audit:programadores`, que
- * mide el HTML ya construido. Si alguna vez vuelve a avisar por encima del
- * umbral, se aprieta aquí, no se sube el umbral allí.
+ * Interruptor: si Search Console muestra que una familia no aporta (impresiones
+ * nulas a los tres meses, «rastreada sin indexar»), basta con quitarla de este
+ * conjunto para devolverla a noindex sin tocar nada más. `npm run
+ * audit:programadores` mide la similitud sobre el HTML construido.
  */
-const MINIMO_ENCAJES_INDEX = 2;
-
-/* Aquí vivía la regla de «firma única»: si dos municipios generaban el mismo
-   conjunto de necesidades, solo se indexaba uno. Dejó de hacer falta cuando el
-   contenido pasó a diferenciarse por los sectores reales y sus objeciones, y
-   sobre todo cuando la landing indexable pasó a ser una por municipio en vez
-   de una por tecnología. Se retira entera en lugar de dejarla sin usar: código
-   muerto que parece una salvaguarda es peor que no tenerla, porque el
-   siguiente que lo lea creerá que algo está protegido. Quien vigila ahora es
-   `npm run audit:programadores`, que mide el HTML construido. */
+const TECNOLOGIAS_INDEXABLES = new Set<SlugTecnologia>(['wordpress', 'react', 'nodejs', 'astro', 'nextjs', 'javascript', 'python', 'genai']);
 
 export function evaluar(tecnologia: SlugTecnologia, municipio: string): Veredicto {
   const motivos: string[] = [];
@@ -201,45 +176,8 @@ export function evaluar(tecnologia: SlugTecnologia, municipio: string): Veredict
 
   const encajes = encajesDe(tecnologia, municipio);
 
-  /* Salvo las fichas destacadas, que dejan de ser plantilla: traen informe
-     propio, ejemplo trabajado y decisiones de arquitectura escritas a mano.
-     El listón para que una entre está en `fichas-destacadas.ts`, y quien
-     comprueba que se cumple es `audit:programadores` sobre el HTML real. */
-  if (fichaDestacada(tecnologia, municipio)) {
-    return { estado: 'index', motivos: [], encajes };
-  }
-
-  /* El resto de landings tecnología × municipio no se indexa, y no por falta de
-     contenido: por arquitectura. Las seis de un mismo pueblo daban un 90 % de
-     similitud entre ellas —comparten mapa, cobertura, vecinos y las dudas de
-     sus sectores, y solo cambia el nombre de la herramienta— y competían entre
-     sí por el mismo municipio.
-     La competencia que posiciona tiene UNA página por pueblo, no siete, y tiene
-     razón: quien busca desde Macael no busca «programador Astro en Macael»,
-     busca quién le arregla lo suyo. Esa página es /programador-web/zona/<pueblo>/
-     y estas se quedan como apoyo de navegación y enlazado. */
-  motivos.push(
-    'La landing indexable del municipio es /programador-web/zona/' + municipio + '/. '
-    + 'Las de tecnología × municipio daban un 90 % de similitud entre las seis del mismo '
-    + 'pueblo y competían entre ellas.',
-  );
-
-  if (!territorio.tieneDisenoWeb) {
-    motivos.push(
-      'El municipio no está en la lista de indexables: si su landing de diseño web no '
-      + 'se indexa, esta tampoco debe hacerlo.',
-    );
-  }
-  if (encajes.length < MINIMO_ENCAJES_INDEX) {
-    motivos.push(
-      `Solo ${encajes.length} sector(es) de ${territorio.nombre} encajan con `
-      + `${TECNOLOGIAS[tecnologia].nombre}. Sin al menos ${MINIMO_ENCAJES_INDEX}, lo que queda `
-      + 'tras quitar el molde no sostiene una página propia.',
-    );
-  }
-  if (!territorio.vecinos.length) {
-    motivos.push('No hay municipios vecinos indexables con los que enlazar: quedaría huérfana.');
-  }
+  if (!TECNOLOGIAS_INDEXABLES.has(tecnologia)) motivos.push(`«${TECNOLOGIAS[tecnologia].nombre}» no está entre las tecnologías que se indexan por municipio.`);
+  if (!PROG_LOCAL[municipio]) motivos.push(`No hay texto propio de ${territorio.nombre} en programador-local/.`);
 
   return { estado: motivos.length ? 'noindex' : 'index', motivos, encajes };
 }

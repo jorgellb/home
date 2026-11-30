@@ -11,7 +11,7 @@
    suelo. El orden de pintado es el orden de llamada: de atrás (x + y
    pequeños, z bajo) hacia delante. */
 
-import { ISO_CSS } from './iso-css';
+import { cssPara } from './iso-css';
 
 const COS = Math.cos(Math.PI / 6);
 const SIN = 0.5;
@@ -400,13 +400,13 @@ export class Escena {
   }
 
   /** Texto pegado a una cara vertical: `y` (frente izquierdo) o `x` (frente derecho). */
-  textoCara(p: Punto3, contenido: string, { cara = 'y', tamano = 9, color = '#14160F', peso = 700, ancla = 'start' }: { cara?: 'x' | 'y'; tamano?: number; color?: string; peso?: number; ancla?: 'start' | 'middle' | 'end' } = {}) {
+  textoCara(p: Punto3, contenido: string, { cara = 'y', tamano = 9, color = '#14160F', peso = 700, ancla = 'start', mono = false }: { cara?: 'x' | 'y'; tamano?: number; color?: string; peso?: number; ancla?: 'start' | 'middle' | 'end'; mono?: boolean } = {}) {
     const [x, y] = this.pr(p);
     this.anotar([[x, y]]);
     const seguro = contenido.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const m = cara === 'y' ? `${r2(COS)} ${SIN} 0 1` : `${r2(COS)} ${-SIN} 0 1`;
     this.partes.push(
-      `<text transform="matrix(${m} ${r(x)} ${r(y)})" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="${r(tamano * this.k)}" font-weight="${peso}" fill="${color}" text-anchor="${ancla}">${seguro}</text>`,
+      `<text transform="matrix(${m} ${r(x)} ${r(y)})"${mono ? ' xml:space="preserve"' : ''} font-family="${mono ? "ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace" : "system-ui,-apple-system,'Segoe UI',sans-serif"}" font-size="${r(tamano * this.k)}" font-weight="${peso}" fill="${color}" text-anchor="${ancla}">${seguro}</text>`,
     );
     return this;
   }
@@ -456,7 +456,7 @@ export class Escena {
     const accesible = titulo
       ? ` role="img" aria-label="${titulo.replace(/"/g, '&quot;')}"`
       : ' aria-hidden="true" focusable="false"';
-    const estilo = independiente ? `<style>${ISO_CSS.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')}</style>` : '';
+    const estilo = independiente ? `<style>${cssPara(this.partes.join(''))}</style>` : '';
     const defs = this.defs.length || estilo ? `<defs>${estilo}${this.defs.join('')}</defs>` : '';
     return {
       ancho: w,
