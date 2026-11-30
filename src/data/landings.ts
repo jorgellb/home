@@ -5,7 +5,7 @@
 
 import type { Pueblo } from './pueblos-almeria';
 import { landingsManuales, type Cabecera } from './landings-diseno-web';
-import { esPuebloIndexable } from './pueblos-indexables';
+import { esPuebloWebIndexable } from './pueblos-indexables';
 
 export type ClaveCabecera = 'lugares' | 'datos' | 'sectores' | 'diferenciales' | 'testimonios' | 'faq';
 
@@ -67,7 +67,7 @@ export function getLanding(p: Pueblo): Landing {
     slug: p.slug,
     nombre: n,
     comarca: p.comarca,
-    indexable: esPuebloIndexable(p.slug),
+    indexable: esPuebloWebIndexable(p.slug),
     coords: p.coords,
     caracteristicas: p.caracteristicas,
   };

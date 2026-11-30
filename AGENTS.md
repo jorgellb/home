@@ -29,7 +29,10 @@ Rediseño vigente desde noviembre de 2026: ver `docs/rediseno-2026-11.md`.
 - Layout único: `src/layouts/Sitio.astro` (SEO, OG, JSON-LD, cabecera, pie).
 - Componentes: `src/components/sitio/` (Cabecera, Pie, Boton, Icono, Encabezado, Puntos, Guia, Pasos, Casos, Preguntas, Formulario, LlamadaFinal, Migas…).
 - **Servicios**: contenido en `src/data/servicios/*.ts` (tipo `ContenidoServicio`) pintado por `PlantillaServicio.astro`. Para cambiar el texto de un servicio se edita su fichero de datos, no la página.
-- **Servicio × municipio**: `PlantillaPueblo.astro` + `ContenidoPueblo`. Diseño web: `src/data/servicios/pueblo-web.ts` (texto nuevo de los 25 municipios indexables en `src/data/textos-pueblos.ts`; el resto hereda de `landings.ts`). Informática: `pueblo-it.ts`. Todo texto heredado pasa por `sinPrecios()`.
+- **Diseño web × municipio**: `PlantillaPuebloWeb.astro` + `ContenidoPuebloWeb` (`src/data/servicios/pueblo-web.ts`). Dos H1 por página («Diseño Web X» y «Desarrollo de Páginas Web en X»), por decisión del cliente. Texto propio de los 40 indexables en `src/data/pueblos-web/lote-*.ts`; titulares con sinónimos en `titulares.ts`; población, altitud, coordenadas y núcleos en `src/data/municipios-oficiales.ts` (Wikidata/INE). Abrir un pueblo al índice exige escribir antes su texto (lo vigila un test).
+- **Informática × municipio**: `PlantillaPueblo.astro` + `pueblo-it.ts`. Todo texto heredado pasa por `sinPrecios()`.
+- **Ilustraciones de municipio**: `src/lib/piezas.ts` (monumentos y oficios), `src/data/pueblos-web/recetas.ts` (qué lleva cada pueblo) y `src/lib/escenas-pueblos.ts` (una escena por sección), servidas en `/iso/pueblo/<slug>/<escena>.svg`.
+- **Reseñas**: solo auténticas, en `src/data/resenas.ts`.
 - Indexación de municipios: `src/data/pueblos-indexables.ts`. Clúster `/programador-web/`: lógica y compuertas en `src/data/tecnologias.ts`, `programador-gate.ts`, `sectores.ts`; sus componentes están en `src/components/programador/` y toman la paleta de `Marco.astro`.
 - Navegación y catálogo de servicios: `src/data/navegacion.ts`.
 - Marca (plátano de vóxeles): `src/lib/marca.ts`. Tras cambiarla, `npx tsx src/scripts/generar-marca.ts` regenera `public/favicon.svg` (también logo de cabecera y pie), `favicon.ico` e `imagenes/icon.png`.

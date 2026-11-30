@@ -12,7 +12,7 @@ import Pasos from './Pasos.astro';
 import Casos from './Casos.astro';
 import Preguntas from './Preguntas.astro';
 import LlamadaFinal from './LlamadaFinal.astro';
-import { escenaPueblo } from '../../lib/escenas';
+import EscenaPueblo from './EscenaPueblo.astro';
 import type { ContenidoPueblo } from '../../data/servicios/tipos-pueblo';
 import { PROVEEDOR, SITE } from '../../data/negocio';
 
@@ -22,7 +22,6 @@ interface Props {
 const { datos: d } = Astro.props;
 const url = `${SITE}${d.ruta}`;
 const p = d.pueblo;
-const ilustracion = escenaPueblo(p.rasgos, `Ilustración isométrica de ${p.nombre}`);
 const contacto = `/contacto/?servicio=${encodeURIComponent(d.servicio.contacto)}`;
 
 const jsonLd = [
@@ -57,7 +56,7 @@ const jsonLd = [
         </div>
       </div>
       <div class="portada__ilustracion fondo-iso">
-        <img src={`/iso/pueblo/${p.slug}.svg`} alt={`Ilustración isométrica de ${p.nombre}`} width={ilustracion.ancho} height={ilustracion.alto} loading="eager" decoding="async" />
+        <EscenaPueblo slug={p.slug} escena="heroe" alt={`Ilustración isométrica de ${p.nombre}`} prioridad />
       </div>
     </div>
     {d.datos && d.datos.length > 0 && (
@@ -229,11 +228,6 @@ const jsonLd = [
     width: 100%;
     max-width: 500px;
     justify-self: center;
-  }
-  .portada__ilustracion img {
-    display: block;
-    width: 100%;
-    height: auto;
   }
   @media (min-width: 960px) {
     .portada__rejilla {

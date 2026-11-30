@@ -48,6 +48,7 @@ type MaterialArg = NombreMaterial | Material;
 const mat = (m: MaterialArg): Material => (typeof m === 'string' ? MATERIALES[m] : m);
 
 const r = (n: number) => Math.round(n * 10) / 10;
+const r2 = (n: number) => Math.round(n * 1000) / 1000;
 
 /** Oscurece un color #RRGGBB un porcentaje. */
 function oscurecer(hex: string, f = 0.18): string {
@@ -97,9 +98,41 @@ export class Escena {
   /** Prefijo único: varias escenas en la misma página no comparten ids. */
   private uid = `i${(contadorEscenas++).toString(36)}`;
   private n = 0;
+  /** Transformación local activa: origen y escala (ver `en`). */
+  private o: Punto3 = [0, 0, 0];
+  private k = 1;
+
+  /** Proyecta un punto aplicando antes la transformación local. */
+  private pr([x, y, z]: Punto3): [number, number] {
+    return proyectar([this.o[0] + x * this.k, this.o[1] + y * this.k, this.o[2] + z * this.k]);
+  }
+
+  /** Dibuja con el origen desplazado y otra escala: la misma pieza sirve de
+      monumento en una escena y de maqueta en otra. */
+  en(x: number, y: number, z: number, k: number, dibujar: (e: this) => void) {
+    const [o, antes] = [this.o, this.k];
+    this.o = [o[0] + x * antes, o[1] + y * antes, o[2] + z * antes];
+    this.k = antes * k;
+    dibujar(this);
+    this.o = o;
+    this.k = antes;
+    return this;
+  }
 
   private id(base: string) {
     return `${this.uid}-${base}${this.n++}`;
+  }
+
+  /** Degradados ya definidos en esta escena: se comparten entre piezas iguales. */
+  private degradados = new Map<string, string>();
+
+  private degradado(clave: string, base: string, crear: (id: string) => string) {
+    const previo = this.degradados.get(clave);
+    if (previo) return previo;
+    const id = this.id(base);
+    this.degradados.set(clave, id);
+    this.defs.push(crear(id));
+    return id;
   }
 
   private anotar(pts: [number, number][]) {
@@ -112,13 +145,19 @@ export class Escena {
   }
 
   private puntos(pts3: Punto3[]) {
-    const pts = pts3.map(proyectar);
+    const pts = pts3.map((q) => this.pr(q));
     this.anotar(pts);
     return pts.map(([x, y]) => `${r(x)},${r(y)}`).join(' ');
   }
 
   private poligono(pts3: Punto3[], relleno: string, extra = '') {
     this.partes.push(`<polygon points="${this.puntos(pts3)}" fill="${relleno}"${extra}/>`);
+  }
+
+  /** Polígono libre (montañas, tejados, velas, cristales). */
+  poli(pts: Punto3[], relleno: string, extra = '') {
+    this.poligono(pts, relleno, extra);
+    return this;
   }
 
   /** Prisma rectangular con sus tres caras visibles, contorno y brillo. */
@@ -167,14 +206,13 @@ export class Escena {
   cilindro(cx: number, cy: number, z: number, radio: number, h: number, m: MaterialArg) {
     const c = mat(m);
     const borde = c.borde ?? oscurecer(c.derecha);
-    const rx = radio * COS * Math.SQRT2;
-    const ry = radio * SIN * Math.SQRT2;
-    const [bx, by] = proyectar([cx, cy, z]);
-    const [tx, ty] = proyectar([cx, cy, z + h]);
+    const rx = radio * this.k * COS * Math.SQRT2;
+    const ry = radio * this.k * SIN * Math.SQRT2;
+    const [bx, by] = this.pr([cx, cy, z]);
+    const [tx, ty] = this.pr([cx, cy, z + h]);
     this.anotar([[bx - rx, by + ry], [bx + rx, by + ry], [tx - rx, ty - ry], [tx + rx, ty - ry]]);
-    const g = this.id('g');
-    this.defs.push(
-      `<linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${c.izquierda}"/><stop offset=".55" stop-color="${c.izquierda}"/><stop offset="1" stop-color="${c.derecha}"/></linearGradient>`,
+    const g = this.degradado(`l${c.izquierda}${c.derecha}`, 'g', (id) =>
+      `<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${c.izquierda}"/><stop offset=".55" stop-color="${c.izquierda}"/><stop offset="1" stop-color="${c.derecha}"/></linearGradient>`,
     );
     const lado =
       `M${r(tx - rx)},${r(ty)} L${r(bx - rx)},${r(by)} ` +
@@ -188,12 +226,12 @@ export class Escena {
   }
 
   /** Esfera con degradado radial y brillo. */
-  esfera(p: Punto3, radio: number, relleno: string, brillo = 'rgba(255,255,255,.6)') {
-    const [x, y] = proyectar(p);
+  esfera(p: Punto3, radioLocal: number, relleno: string, brillo = 'rgba(255,255,255,.6)') {
+    const radio = r(radioLocal * this.k);
+    const [x, y] = this.pr(p);
     this.anotar([[x - radio, y - radio], [x + radio, y + radio]]);
-    const g = this.id('e');
-    this.defs.push(
-      `<radialGradient id="${g}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${brillo === 'transparent' ? relleno : '#fff'}" stop-opacity=".45"/><stop offset=".5" stop-color="${relleno}" stop-opacity="0"/></radialGradient>`,
+    const g = this.degradado(`r${relleno}${brillo === 'transparent'}`, 'e', (id) =>
+      `<radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${brillo === 'transparent' ? relleno : '#fff'}" stop-opacity=".45"/><stop offset=".5" stop-color="${relleno}" stop-opacity="0"/></radialGradient>`,
     );
     this.partes.push(
       `<circle cx="${r(x)}" cy="${r(y)}" r="${radio}" fill="${relleno}"/>` +
@@ -204,8 +242,8 @@ export class Escena {
 
   /** Línea entre dos puntos 3D. */
   linea(a: Punto3, b: Punto3, trazo: string, ancho = 2, extra = '') {
-    const [ax, ay] = proyectar(a);
-    const [bx, by] = proyectar(b);
+    const [ax, ay] = this.pr(a);
+    const [bx, by] = this.pr(b);
     this.anotar([[ax, ay], [bx, by]]);
     this.partes.push(
       `<line x1="${r(ax)}" y1="${r(ay)}" x2="${r(bx)}" y2="${r(by)}" stroke="${trazo}" stroke-width="${ancho}" stroke-linecap="round"${extra}/>`,
@@ -214,7 +252,7 @@ export class Escena {
   }
 
   private camino(puntos: Punto3[]) {
-    const pts = puntos.map(proyectar);
+    const pts = puntos.map((q) => this.pr(q));
     this.anotar(pts);
     return pts.map(([x, y], i) => `${i ? 'L' : 'M'}${r(x)},${r(y)}`).join(' ');
   }
@@ -249,9 +287,9 @@ export class Escena {
         `<radialGradient id="${this.idSombra}"><stop offset="0" stop-color="#14160F" stop-opacity=".9"/><stop offset=".55" stop-color="#14160F" stop-opacity=".35"/><stop offset="1" stop-color="#14160F" stop-opacity="0"/></radialGradient>`,
       );
     }
-    const [x, y] = proyectar([cx, cy, z]);
-    const rx = radio * COS * Math.SQRT2 * 0.8;
-    const ry = radio * SIN * Math.SQRT2 * 0.8;
+    const [x, y] = this.pr([cx, cy, z]);
+    const rx = radio * this.k * COS * Math.SQRT2 * 0.8;
+    const ry = radio * this.k * SIN * Math.SQRT2 * 0.8;
     this.anotar([[x - rx, y - ry], [x + rx, y + ry]]);
     this.partes.push(
       `<ellipse class="iso-sombra" cx="${r(x)}" cy="${r(y)}" rx="${r(rx)}" ry="${r(ry)}" fill="url(#${this.idSombra})" opacity="${r(Math.min(opacidad * 2.4, 0.3))}"/>`,
@@ -261,9 +299,9 @@ export class Escena {
 
   /** Anillos que se expanden desde un punto del suelo (ubicación, señal). */
   ondas(cx: number, cy: number, z: number, radio: number, color: string) {
-    const [x, y] = proyectar([cx, cy, z]);
-    const rx = radio * COS * Math.SQRT2;
-    const ry = radio * SIN * Math.SQRT2;
+    const [x, y] = this.pr([cx, cy, z]);
+    const rx = radio * this.k * COS * Math.SQRT2;
+    const ry = radio * this.k * SIN * Math.SQRT2;
     for (let i = 0; i < 2; i++) {
       this.partes.push(
         `<ellipse class="iso-onda" cx="${r(x)}" cy="${r(y)}" rx="${r(rx)}" ry="${r(ry)}" fill="none" stroke="${color}" stroke-width="1.5" style="--retraso:${i * 1.2}s"/>`,
@@ -273,8 +311,9 @@ export class Escena {
   }
 
   /** Hélice que gira en el plano horizontal (la rotación se aplasta a isométrico). */
-  helice(p: Punto3, radio: number, color = '#14160F') {
-    const [x, y] = proyectar(p);
+  helice(p: Punto3, radioLocal: number, color = '#14160F') {
+    const radio = r(radioLocal * this.k);
+    const [x, y] = this.pr(p);
     this.anotar([[x - radio, y - radio * 0.58], [x + radio, y + radio * 0.58]]);
     this.partes.push(
       `<ellipse cx="${r(x)}" cy="${r(y)}" rx="${radio}" ry="${r(radio * 0.58)}" fill="${color}" opacity=".08"/>` +
@@ -319,8 +358,11 @@ export class Escena {
   viajero(ruta: Punto3[], { duracion = 12, retraso = 0 }: { duracion?: number; retraso?: number }, dibujar: (e: this) => void) {
     const d = this.camino(ruta);
     const caja = [this.minX, this.minY, this.maxX, this.maxY];
+    const origen = this.o;
+    this.o = [0, 0, 0];
     this.partes.push(`<g class="iso-viaja" style="offset-path:path('${d}');--dur:${duracion}s;--retraso:${retraso}s">`);
     dibujar(this);
+    this.o = origen;
     this.partes.push('</g>');
     [this.minX, this.minY, this.maxX, this.maxY] = caja;
     return this;
@@ -328,14 +370,14 @@ export class Escena {
 
   /** Nube que deriva por encima de la escena, con su sombra en el suelo. */
   nube(x: number, y: number, z: number, suelo: number, { duracion = 32, retraso = 0, escala = 1 }: { duracion?: number; retraso?: number; escala?: number } = {}) {
-    const s = escala;
+    const s = r(escala * this.k);
     const caja = [this.minX, this.minY, this.maxX, this.maxY];
     const vars = `--dur:${duracion}s;--retraso:${retraso}s`;
     this.partes.push(`<g class="iso-deriva" style="${vars}">`);
     this.sombra(x, y, suelo, 26 * s, 0.05);
     this.partes.push('</g>');
     this.partes.push(`<g class="iso-deriva" style="${vars}">`);
-    const [cx, cy] = proyectar([x, y, z]);
+    const [cx, cy] = this.pr([x, y, z]);
     this.partes.push(
       `<g transform="translate(${r(cx)} ${r(cy)}) scale(${s})" fill="#fff" stroke="#D8E6EF" stroke-width="1">` +
         `<ellipse cx="0" cy="0" rx="26" ry="9"/><circle cx="-8" cy="-6" r="10"/><circle cx="7" cy="-9" r="12"/><ellipse cx="0" cy="1" rx="25" ry="7" stroke="none"/></g>`,
@@ -347,7 +389,7 @@ export class Escena {
 
   /** Texto tumbado sobre el suelo (plano z), en perspectiva isométrica. */
   texto(p: Punto3, contenido: string, { tamano = 9, color = '#14160F', peso = 700 }: { tamano?: number; color?: string; peso?: number } = {}) {
-    const [x, y] = proyectar(p);
+    const [x, y] = this.pr(p);
     this.anotar([[x - 20, y - 10], [x + 20, y + 10]]);
     const seguro = contenido.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     // Matriz del plano del suelo: eje x isométrico → (cos30, sin30), eje y → (-cos30, sin30).
@@ -357,9 +399,21 @@ export class Escena {
     return this;
   }
 
+  /** Texto pegado a una cara vertical: `y` (frente izquierdo) o `x` (frente derecho). */
+  textoCara(p: Punto3, contenido: string, { cara = 'y', tamano = 9, color = '#14160F', peso = 700, ancla = 'start' }: { cara?: 'x' | 'y'; tamano?: number; color?: string; peso?: number; ancla?: 'start' | 'middle' | 'end' } = {}) {
+    const [x, y] = this.pr(p);
+    this.anotar([[x, y]]);
+    const seguro = contenido.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const m = cara === 'y' ? `${r2(COS)} ${SIN} 0 1` : `${r2(COS)} ${-SIN} 0 1`;
+    this.partes.push(
+      `<text transform="matrix(${m} ${r(x)} ${r(y)})" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="${r(tamano * this.k)}" font-weight="${peso}" fill="${color}" text-anchor="${ancla}">${seguro}</text>`,
+    );
+    return this;
+  }
+
   /** Etiqueta vertical (cartel) que mira al espectador, sin perspectiva. */
   cartel(p: Punto3, contenido: string, { color = '#14160F', fondo = '#fff' }: { color?: string; fondo?: string } = {}) {
-    const [x, y] = proyectar(p);
+    const [x, y] = this.pr(p);
     const ancho = contenido.length * 6.4 + 16;
     this.anotar([[x - ancho / 2, y - 18], [x + ancho / 2, y + 2]]);
     const seguro = contenido.replace(/&/g, '&amp;').replace(/</g, '&lt;');

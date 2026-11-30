@@ -1,6 +1,8 @@
 // Lista completa de pueblos de la provincia de Almería
 // Datos para SEO local: diseño web + pueblo
 
+import { oficial } from './municipios-oficiales';
+
 export interface SectorLocal {
   nombre: string;
   descripcion: string;
@@ -180,7 +182,7 @@ export const pueblos: Pueblo[] = [
     descripcion: "Municipio en expansión con importante sector agrícola bajo plástico y creciente actividad comercial en el cinturón metropolitano de Almería",
     caracteristicas: ["Invernaderos", "Comercio", "Residencial", "Conexión capital"],
     coords: [-2.6250, 36.8420],
-    lugarIconico: "Polígono La Redonda",
+    lugarIconico: "Invernaderos de Vícar",
     sectorPrincipal: "Agricultura y comercio",
     panorama: [
       "Vícar es el municipio que mejor resume el Almería que crece: 26.000 habitantes, una de las mayores concentraciones de invernadero del Poniente y un cinturón comercial y residencial que se expande pegado a la capital. En pocos kilómetros conviven el agricultor que exporta tomate a Europa, las nuevas urbanizaciones de clase media y el polígono industrial de La Redonda.",
@@ -2115,7 +2117,7 @@ export const pueblos: Pueblo[] = [
     caracteristicas: ["Uva moscatel DO", "Vino dulce artesanal", "Patrimonio romano Vergium", "Sierra de Gádor"],
     coords: [-2.9490, 36.8590],
     lugarIconico: "Bodegas Tradicionales de Berja",
-    sectorPrincipal: "Viticultura, uva moscatel y turismo enológico",
+    sectorPrincipal: "Agricultura, comercio y turismo rural",
     panorama: [
       "Berja es la capital de la Sierra de Gádor y un nombre con denominación de origen propia: su uva moscatel de mesa y su vino dulce DO Málaga-Almería tienen reputación internacional. A eso se suma un patrimonio de primer orden —la romana Vergium, el casco histórico, las fuentes termales del entorno— que la convierte en un destino enológico y cultural del interior almeriense aún por descubrir.",
       "Ese binomio vino + patrimonio es justo lo que el turista de interior busca y casi no encuentra bien contado online. Las bodegas familiares tienen en el enoturismo —catas, visitas a viñedos, venta de vino online— un producto de alto margen; los alojamientos y restaurantes captan al viajero cultural; y los productores de almendra y aceite de la sierra pueden vender directo al consumidor. Posicionar 'vino moscatel Berja' o 'enoturismo Almería' es una mina apenas tocada.",
@@ -3234,6 +3236,14 @@ export const pueblos: Pueblo[] = [
     ],
   },
 ];
+
+// Coordenadas y población oficiales: mandan sobre las aproximadas de la lista.
+for (const p of pueblos) {
+  const o = oficial(p.slug);
+  if (!o) continue;
+  p.coords = o.coords;
+  if (o.poblacion) p.poblacion = o.poblacion;
+}
 
 // Obtener pueblos por comarca
 export function getPueblosByComarca(comarca: string): Pueblo[] {

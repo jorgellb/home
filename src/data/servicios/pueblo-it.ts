@@ -3,7 +3,7 @@ import type { ContenidoPueblo } from './tipos-pueblo';
 import type { NombreIcono } from '../../components/sitio/iconos';
 import { pueblosIT, serviciosIT, plan360, HUB_IT, type PuebloIT } from '../servicios-it';
 import { pueblos } from '../pueblos-almeria';
-import { esPuebloIndexable } from '../pueblos-indexables';
+import { esPuebloWebIndexable } from '../pueblos-indexables';
 import { territorioDe, BASE } from '../territorio';
 import { codigoPostalDe } from '../codigos-postales';
 import { rasgosDe } from '../../lib/pueblo';
@@ -75,7 +75,7 @@ export function contenidoITPueblo(pit: PuebloIT): ContenidoPueblo {
       {
         titulo: `Más servicios en ${n}`,
         items: [
-          ...(esPuebloIndexable(pit.slug) ? [{ nombre: `Diseño web en ${n}`, href: `/diseno-web/${pit.slug}/`, d: 'Webs a medida para negocios de la zona' }] : []),
+          ...(esPuebloWebIndexable(pit.slug) ? [{ nombre: `Páginas web en ${n}`, href: `/diseno-web/${pit.slug}/`, d: 'Webs a medida para negocios de la zona' }] : []),
           { nombre: 'Plan 360', href: plan360.href, d: 'Web e informática en una sola cuota' },
           { nombre: 'Mantenimiento web', href: '/soporte/', d: 'Copias, seguridad y cambios en tu web' },
         ],

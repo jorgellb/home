@@ -3,13 +3,14 @@ import Logo from './Logo.astro';
 import Icono from './Icono.astro';
 import { SERVICIOS, CONTACTO } from '../../data/navegacion';
 import { comarcas, getPueblosByComarca } from '../../data/pueblos-almeria';
-import { esPuebloIndexable } from '../../data/pueblos-indexables';
+import { esPuebloWebIndexable } from '../../data/pueblos-indexables';
 import { aniosEnAlmeria } from '../../data/negocio';
+import { anclaPueblo } from '../../data/pueblos-web/titulares';
 
 const anio = new Date().getFullYear();
 /* Enlaces a los municipios que se indexan: refuerzan el enlazado interno. */
 const zonas = comarcas
-  .map((c) => ({ comarca: c, pueblos: getPueblosByComarca(c).filter((p) => esPuebloIndexable(p.slug)) }))
+  .map((c) => ({ comarca: c, pueblos: getPueblosByComarca(c).filter((p) => esPuebloWebIndexable(p.slug)) }))
   .filter((z) => z.pueblos.length > 0);
 ---
 
@@ -38,12 +39,12 @@ const zonas = comarcas
           </ul>
         </details>
       </nav>
-      {zonas.slice(0, 3).map((z) => (
+      {zonas.map((z) => (
         <nav aria-label={`Municipios de ${z.comarca}`}>
           <details class="pie__grupo" open>
             <summary class="pie__titulo">{z.comarca} <Icono nombre="chevron-abajo" tamano={18} /></summary>
             <ul>
-              {z.pueblos.slice(0, 8).map((p) => <li><a href={`/diseno-web/${p.slug}/`}>Diseño web en {p.nombre}</a></li>)}
+              {z.pueblos.map((p, i) => <li><a href={`/diseno-web/${p.slug}/`}>{anclaPueblo(p.slug, p.nombre, i)}</a></li>)}
             </ul>
           </details>
         </nav>
@@ -152,7 +153,7 @@ const zonas = comarcas
   }
   .pie__columnas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 2rem;
     padding-block: 2.5rem;
   }

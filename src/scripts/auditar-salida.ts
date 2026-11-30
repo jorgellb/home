@@ -3,7 +3,9 @@
    Falla si encuentra:
    - enlaces internos que no llevan a ninguna página ni redirección;
    - importes en euros fuera del blog (la web no publica precios);
-   - páginas sin <title>, sin meta description, sin canonical o con un número de H1 distinto de uno;
+   - páginas sin <title>, sin meta description, sin canonical o con un número de H1 distinto de uno
+     (las de /diseno-web/<pueblo>/ llevan dos por decisión del cliente);
+   - títulos, descripciones o primeros H1 repetidos entre páginas indexables;
    - enlaces a las secciones eliminadas en el rediseño.
    Uso: npm run check:links */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -37,6 +39,7 @@ function existe(ruta: string): boolean {
 }
 
 const errores: string[] = [];
+const vistos = new Map<string, string>();
 const paginas = html(SALIDA);
 
 for (const fichero of paginas) {
@@ -61,7 +64,19 @@ for (const fichero of paginas) {
   }
 
   const h1 = (texto.match(/<h1[\s>]/g) ?? []).length;
-  if (h1 !== 1) errores.push(`${ruta}: ${h1} elementos H1`);
+  const esperados = /^\/diseno-web\/[^/]+\/$/.test(ruta) ? 2 : 1;
+  if (h1 !== esperados) errores.push(`${ruta}: ${h1} elementos H1 (se esperaban ${esperados})`);
+  if (!/<meta name="robots" content="noindex/.test(texto) && !es404) {
+    for (const [clase, valor] of [
+      ['title', texto.match(/<title>([^<]*)/)?.[1]],
+      ['description', texto.match(/<meta name="description" content="([^"]*)/)?.[1]],
+    ] as const) {
+      if (!valor) continue;
+      const clave = `${clase}:${valor}`;
+      if (vistos.has(clave)) errores.push(`${ruta}: ${clase} repetido con ${vistos.get(clave)}`);
+      vistos.set(clave, ruta);
+    }
+  }
   if (!/<title>[^<]+<\/title>/.test(texto)) errores.push(`${ruta}: sin <title>`);
   if (!/<meta name="description" content="[^"]{50,}"/.test(texto)) errores.push(`${ruta}: meta description ausente o muy corta`);
   if (!es404 && !/<link rel="canonical"/.test(texto)) errores.push(`${ruta}: sin canonical`);

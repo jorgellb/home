@@ -1,18 +1,40 @@
 // @ts-check
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 
 
-import { PUEBLOS_INDEXABLES } from './src/data/pueblos-indexables.ts';
+import { PUEBLOS_WEB } from './src/data/pueblos-indexables.ts';
 import { evaluar } from './src/data/programador-gate.ts';
 
 /** @typedef {import('@astrojs/sitemap').SitemapItem} SitemapItem */
 
-// Fecha de build para el lastmod del sitemap (refleja el último despliegue
-// en lugar de una constante obsoleta).
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
+// lastmod del sitemap: fecha de la última revisión real del contenido. Poner la
+// del despliegue en todas las páginas hace que Google deje de fiarse del dato.
+// Actualizar a mano al cambiar el contenido de una sección.
+const REVISADO = [
+  ['/diseno-web/', '2026-11-30'],
+  ['/informatica-empresas/', '2026-11-24'],
+  ['/programador-web/', '2026-11-24'],
+];
+const REVISION_GENERAL = '2026-11-24';
+
+/** Fecha de cada artículo, de su propio frontmatter. */
+const FECHA_POST = new Map(
+  readdirSync('./src/content/posts')
+    .filter((f) => /\.mdx?$/.test(f))
+    .map((f) => {
+      const cabecera = readFileSync(`./src/content/posts/${f}`, 'utf8').split('---')[1] ?? '';
+      const fecha = /^(?:updatedAt|updated|updatedDate):\s*["']?(\d{4}-\d{2}-\d{2})/m.exec(cabecera) ?? /^(?:publishedAt|date|pubDate):\s*["']?(\d{4}-\d{2}-\d{2})/m.exec(cabecera);
+      return /** @type {[string, string | undefined]} */ ([f.replace(/\.mdx?$/, ''), fecha?.[1]]);
+    }),
+);
+
+/** @param {string} path */
+const lastmod = (path) =>
+  FECHA_POST.get(/^\/blog\/([^/]+)\/$/.exec(path)?.[1] ?? '') ?? REVISADO.find(([p]) => path.startsWith(p))?.[1] ?? (path === '/' ? '2026-11-30' : REVISION_GENERAL);
 
 export default defineConfig({
   site: 'https://platanitorico.com',
@@ -55,7 +77,7 @@ export default defineConfig({
       // El resto se genera con noindex, así que tampoco debe aparecer aquí.
       // El hub /diseno-web/ (sin slug) no coincide y se mantiene.
       const puebloMatch = path.match(/^\/diseno-web\/([^/]+)\/?$/);
-      if (puebloMatch) return PUEBLOS_INDEXABLES.has(puebloMatch[1]);
+      if (puebloMatch) return PUEBLOS_WEB.has(puebloMatch[1]);
 
       // Locales de /programador-web/: manda el control de calidad, la misma
       // función que decide el meta robots de la página. Si alguna vez las dos
@@ -86,42 +108,42 @@ export default defineConfig({
 
       // Homepage - máxima prioridad
       if (path === '/') {
-        return { ...item, changefreq: ChangeFreqEnum.WEEKLY, priority: 1.0, lastmod: BUILD_DATE };
+        return { ...item, changefreq: ChangeFreqEnum.WEEKLY, priority: 1.0, lastmod: lastmod(path) };
       }
 
       // Listado de blog
       if (path === '/blog/') {
-        return { ...item, changefreq: ChangeFreqEnum.WEEKLY, priority: 0.8, lastmod: BUILD_DATE };
+        return { ...item, changefreq: ChangeFreqEnum.WEEKLY, priority: 0.8, lastmod: lastmod(path) };
       }
 
       // Artículos de blog individuales
       if (path.startsWith('/blog/')) {
-        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.7, lastmod: BUILD_DATE };
+        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.7, lastmod: lastmod(path) };
       }
 
       // Servicios principales
       if (path.match(/^\/(desarrollo-web|audiovisual|marketing|diseno-grafico|soporte)\/$/)) {
-        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.9, lastmod: BUILD_DATE };
+        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.9, lastmod: lastmod(path) };
       }
 
       // Contacto
       if (path === '/contacto/') {
-        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.6, lastmod: BUILD_DATE };
+        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.6, lastmod: lastmod(path) };
       }
 
       // Soluciones
       if (path.includes('/soluciones/')) {
-        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.8, lastmod: BUILD_DATE };
+        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.8, lastmod: lastmod(path) };
       }
 
       // Sistemas IT (hub, servicios y landings por pueblo) y Plan 360
       if (path.startsWith('/informatica-empresas/') || path === '/plan-360/') {
-        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.9, lastmod: BUILD_DATE };
+        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.9, lastmod: lastmod(path) };
       }
 
       // Páginas de diseño web por localidad — contenido único por pueblo
       if (path.includes('/diseno-web/')) {
-        return { ...item, changefreq: ChangeFreqEnum.WEEKLY, priority: 0.9, lastmod: BUILD_DATE };
+        return { ...item, changefreq: ChangeFreqEnum.WEEKLY, priority: 0.9, lastmod: lastmod(path) };
       }
 
       // Páginas legales - prioridad mínima
@@ -130,7 +152,7 @@ export default defineConfig({
       }
 
       // Resto de páginas - prioridad media
-      return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.7, lastmod: BUILD_DATE };
+      return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.7, lastmod: lastmod(path) };
     },
   })],
 

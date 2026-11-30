@@ -236,6 +236,11 @@ export const ISO_CSS = String.raw`/* ── Ilustración isométrica ───�
     animation: iso-latido var(--dur, 3s) ease-in-out infinite;
     animation-delay: var(--retraso, 0s);
   }
+  .iso-turno {
+    opacity: 0;
+    animation: iso-turno 9s linear infinite;
+    animation-delay: var(--retraso, 0s);
+  }
   .iso-traza-lenta {
     stroke-dasharray: 4 10;
     animation: iso-traza 2.4s linear infinite;
@@ -245,6 +250,14 @@ export const ISO_CSS = String.raw`/* ── Ilustración isométrica ───�
   .iso-viaja {
     offset-distance: 30%;
   }
+  .iso-turno ~ .iso-turno {
+    display: none;
+  }
+}
+@keyframes iso-turno {
+  0% { opacity: 0; transform: translateY(5px); }
+  4%, 30% { opacity: 1; transform: none; }
+  34%, 100% { opacity: 0; transform: translateY(-5px); }
 }
 @keyframes iso-deriva {
   from { transform: translate(-60px, 0); opacity: 0; }

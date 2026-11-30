@@ -10,10 +10,10 @@
  * sola sede, en Vera; el resto es cobertura y así se dice.
  */
 import { pueblos, type Pueblo } from './pueblos-almeria';
-import { esPuebloIndexable } from './pueblos-indexables';
+import { esPuebloIndexable, esPuebloWebIndexable } from './pueblos-indexables';
 
 /** Sede real de la empresa. Coincide con la dirección del JSON-LD. */
-export const BASE = { slug: 'vera', nombre: 'Vera', coords: [-1.8973, 37.2471] as [number, number] };
+export const BASE = { slug: 'vera', nombre: 'Vera', coords: [-1.8688, 37.2468] as [number, number] };
 
 export interface MunicipioTerritorio {
   slug: string;
@@ -141,4 +141,16 @@ export function municipiosIndexables(): MunicipioTerritorio[] {
     .map((p) => territorioDe(p.slug))
     .filter((t): t is MunicipioTerritorio => t !== null)
     .sort((a, b) => (a.kmDesdeBase ?? 9999) - (b.kmDesdeBase ?? 9999));
+}
+
+/** Municipios con landing de diseño web indexable más cercanos, por distancia
+ *  real y sin mirar la comarca: es como busca la gente. */
+export function cercanosWeb(slug: string, maximo: number): { pueblo: Pueblo; km: number }[] {
+  const p = pueblos.find((x) => x.slug === slug);
+  if (!p || !conCoords(p)) return [];
+  return pueblos
+    .filter((x): x is Pueblo & { coords: [number, number] } => x.slug !== slug && esPuebloWebIndexable(x.slug) && conCoords(x))
+    .map((x) => ({ pueblo: x, km: Math.round(distanciaKm(p.coords, x.coords)) }))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, maximo);
 }

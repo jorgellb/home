@@ -48,3 +48,32 @@ export const PUEBLOS_INDEXABLES = new Set<string>([
 export function esPuebloIndexable(slug: string): boolean {
   return PUEBLOS_INDEXABLES.has(slug);
 }
+
+/**
+ * Segunda tanda (30-11-2026), solo para /diseno-web/: municipios con mercado
+ * propio y contenido escrito a mano (src/data/pueblos-web/). No se abren en el
+ * clúster /programador-web/, que sigue con el Tier 1.
+ */
+export const PUEBLOS_WEB = new Set<string>([
+  ...PUEBLOS_INDEXABLES,
+  'la-mojonera',
+  'velez-rubio',
+  'benahadux',
+  'arboleas',
+  'dalias',
+  'pechina',
+  'turre',
+  'antas',
+  'tijola',
+  'zurgena',
+  'alhama-de-almeria',
+  'sorbas',
+  'velez-blanco',
+  'gador',
+  'laujar-de-andarax',
+]);
+
+/** ¿Se indexa /diseno-web/<slug>/? */
+export function esPuebloWebIndexable(slug: string): boolean {
+  return PUEBLOS_WEB.has(slug);
+}

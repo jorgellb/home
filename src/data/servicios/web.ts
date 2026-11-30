@@ -7,7 +7,7 @@ export const web: ContenidoServicio = {
   servicioContacto: 'web',
   escena: 'web',
   seo: {
-    title: 'Diseño y desarrollo web en Almería',
+    title: 'Desarrollo web a medida: qué incluye',
     description: 'Webs a medida que cargan rápido, salen en Google y convierten visitas en llamadas. Código y dominio a tu nombre, sin permanencia. Estudio en Vera (Almería).',
   },
   portada: {

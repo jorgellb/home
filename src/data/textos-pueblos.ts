@@ -21,7 +21,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'Almería es la capital y la ciudad más grande de la provincia, y eso se nota en quién te busca. Hay vecinos que quieren un dentista, una gestoría o un restaurante cerca de casa; estudiantes de la universidad; visitantes que llegan por la Alcazaba, el puerto o el Cabo de Gata y buscan en otro idioma; y empresas que necesitan un proveedor local. Cada grupo teclea cosas distintas y llega desde sitios distintos, así que una sola página genérica rara vez los atiende bien a todos.',
       'En la práctica, una web en Almería capital funciona mejor con una página propia por servicio y, si atiendes varias zonas, una por zona, en lugar de un único bloque de texto. Si recibes turismo, conviene una versión en inglés como mínimo y reservas o contacto directo a la vista. La ficha de Google Business Profile debe coincidir con la web en horarios, categorías y dirección, y todo tiene que cargar rápido en el móvil, que es desde donde se busca en la calle.',
-      'Trabajamos desde Vera, a unos 69 km de Almería en línea recta. Para arrancar el proyecto, conocer el negocio y recoger el material que haga falta nos desplazamos a la capital; el diseño, el desarrollo y los ajustes posteriores se llevan en remoto, con videollamada cuando convenga. No tenemos oficina en Almería: tenemos una, en Vera, y cobertura en toda la provincia.',
+      'Trabajamos desde Vera, a unos 70 km de Almería en línea recta. Para arrancar el proyecto, conocer el negocio y recoger el material que haga falta nos desplazamos a la capital; el diseño, el desarrollo y los ajustes posteriores se llevan en remoto, con videollamada cuando convenga. No tenemos oficina en Almería: tenemos una, en Vera, y cobertura en toda la provincia.',
     ],
     puntos: [
       'Una página por servicio para que cada búsqueda aterrice bien',
@@ -40,7 +40,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'Si tu negocio está en Roquetas, buena parte de tus clientes todavía no han llegado cuando te buscan. Planean desde fuera, a menudo desde otro país, y escriben en su idioma: dónde dormir, dónde comer, qué apartamento alquilar cerca de la playa. Después está el residente, que necesita servicios durante todo el año, y el comprador extranjero de vivienda. La temporada marca el ritmo: hay épocas de mucha búsqueda y otras en las que la web tiene que seguir trabajando por ti.',
       'Eso se traduce en decisiones concretas. Hoteles y apartamentos necesitan un motor de reservas propio para depender menos de las comisiones de las plataformas, con una página por tipo de alojamiento y galería rápida. Restaurantes y chiringuitos, carta digital y una ficha de Google cuidada, porque compiten en Google Maps. Y si tu cliente es británico, alemán o francés, cada idioma merece contenido real y hreflang correcto, no una traducción automática pegada. En el móvil, cada segundo de carga cuenta.',
-      'Roquetas está a unos 83 km de Vera en línea recta. Cuando el proyecto lo pide, nos acercamos para conocer el negocio y tomar el material; el resto del trabajo, desde el diseño hasta las revisiones, lo hacemos en remoto, que además encaja bien con los horarios de la hostelería. No tenemos oficina en la costa: la sede es una, en Vera.',
+      'Roquetas está a unos 85 km de Vera en línea recta. Cuando el proyecto lo pide, nos acercamos para conocer el negocio y tomar el material; el resto del trabajo, desde el diseño hasta las revisiones, lo hacemos en remoto, que además encaja bien con los horarios de la hostelería. No tenemos oficina en la costa: la sede es una, en Vera.',
     ],
     puntos: [
       'Motor de reservas propio para depender menos de Booking',
@@ -59,7 +59,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'En El Ejido conviven clientes que casi no se parecen. Por un lado, el comprador profesional: distribuidores de otros países que evalúan a una cooperativa, una exportadora o un proveedor de insumos antes de pedir nada, y lo hacen en su idioma. Por otro, el vecino de la localidad más poblada del Poniente, que busca taller, clínica o restaurante en el móvil. Y en Almerimar aparece un tercero: el residente y visitante europeo de golf, puerto deportivo y playa. Tres búsquedas distintas, tres webs que no deberían parecerse.',
       'Para el lado agro, lo útil es un catálogo claro por producto o campaña, certificaciones visibles, fichas técnicas descargables y un formulario pensado para el comprador, con versiones en inglés, alemán, francés o neerlandés según tu mercado. Para el comercio local, una web ligera con la ficha de Google Business trabajada y una página por servicio. Para Almerimar, reservas directas y contenido en varios idiomas. Mezclarlo todo en una sola web suele salir mal: mejor separar audiencias.',
-      'Estamos en Vera, a unos 97 km en línea recta de El Ejido, así que lo planteamos con honestidad: nos desplazamos para la reunión inicial y para ver tus instalaciones si hace falta, y el resto se hace en remoto, con videollamadas y entregas por fases. No hay oficina del estudio en El Ejido; la sede es una, en Vera.',
+      'Estamos en Vera, a unos 99 km en línea recta de El Ejido, así que lo planteamos con honestidad: nos desplazamos para la reunión inicial y para ver tus instalaciones si hace falta, y el resto se hace en remoto, con videollamadas y entregas por fases. No hay oficina del estudio en El Ejido; la sede es una, en Vera.',
     ],
     puntos: [
       'Catálogos y fichas pensados para el comprador profesional',
@@ -78,7 +78,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'Quien busca «casa rural Cabo de Gata» o «Playa de los Genoveses» suele planificar el viaje con tiempo, comparando alojamientos y experiencias, en español y en otros idiomas. En Níjar eso se mezcla con un cliente muy distinto: el comprador de artesanía, que pregunta por jarapas, cerámica o esparto y puede estar en cualquier punto de España o de Europa. Y está el residente de los núcleos del municipio, como San José o Campohermoso, que busca servicios cerca de casa.',
       'Para alojamientos, lo que funciona es una web que enseñe el lugar con fotografía propia, resuelva dudas antes de la reserva y permita reservar directamente. Para empresas de actividades, calendario de disponibilidad y reservas por actividad. Para talleres y artesanos, una tienda con fichas que cuenten el oficio y el proceso, envíos claros y textos pensados para búsquedas concretas como «jarapas Níjar». Y para todos, una ficha de Google bien cuidada, porque el visitante busca desde el móvil, a menudo ya en ruta.',
-      'Níjar nos queda a unos 41 km de Vera en línea recta, así que visitar el taller, el alojamiento o el negocio para conocerlo de primera mano es sencillo. Después el trabajo continúa en remoto: tú nos envías fotos y textos, nosotros montamos la web y la vas validando por fases. No tenemos oficina en el Cabo de Gata; la sede es una, en Vera.',
+      'Níjar nos queda a unos 43 km de Vera en línea recta, así que visitar el taller, el alojamiento o el negocio para conocerlo de primera mano es sencillo. Después el trabajo continúa en remoto: tú nos envías fotos y textos, nosotros montamos la web y la vas validando por fases. No tenemos oficina en el Cabo de Gata; la sede es una, en Vera.',
     ],
     puntos: [
       'Reservas directas para alojamientos y actividades del Parque',
@@ -91,13 +91,13 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     ],
   },
   'vicar': {
-    description: 'Diseño web en Vícar para empresas agrícolas, comercios y servicios del polígono La Redonda y las urbanizaciones: SEO local y webs B2B pensadas para vender.',
+    description: 'Diseño web en Vícar para empresas agrícolas, comercios y servicios de La Gangosa, Puebla de Vícar y Las Cabañuelas: SEO local y webs B2B pensadas para vender.',
     entradilla: 'Vícar combina invernadero, polígono industrial y urbanizaciones nuevas junto a la capital. La web de tu negocio debe servir tanto al agricultor que exporta como al vecino que busca un servicio cerca y lo elige en Google Maps.',
     tituloLocal: 'Del invernadero al vecino de la urbanización nueva',
     local: [
-      'Vícar crece pegado a Almería capital y en poco espacio conviven el agricultor que exporta, el polígono de La Redonda y las promociones residenciales. Eso da tres perfiles de cliente. El profesional del agro, que compara proveedores y compradores de su sector, a veces desde fuera. El vecino que teclea «electricista» o «taller» junto al nombre del pueblo en el móvil. Y el comprador de vivienda que viene de la capital y estudia las promociones antes de pedir visita.',
+      'Vícar crece pegado a Almería capital y en poco espacio conviven el agricultor que exporta, las naves de servicios al campo y las promociones residenciales. Eso da tres perfiles de cliente. El profesional del agro, que compara proveedores y compradores de su sector, a veces desde fuera. El vecino que teclea «electricista» o «taller» junto al nombre del pueblo en el móvil. Y el comprador de vivienda que viene de la capital y estudia las promociones antes de pedir visita.',
       'Cada perfil pide algo diferente. Cooperativas y proveedores agrícolas: catálogo, certificaciones, formulario B2B y versión en inglés. Talleres, fontaneros, electricistas y comercios: una web sencilla y rápida con una página por servicio, teléfono visible y, sobre todo, una ficha de Google Maps trabajada y con reseñas. Promotoras: galería de proyectos, planos y un buen formulario de contacto. No hace falta una web enorme; hace falta que cada búsqueda llegue a la página adecuada.',
-      'Vícar queda a unos 79 km de Vera en línea recta. Nos desplazamos para la primera reunión y para conocer tu negocio o tu nave; el diseño, la puesta en marcha y los cambios posteriores se resuelven en remoto, sin que tengas que parar tu jornada. No tenemos oficina en Vícar ni en la capital: la sede es una, en Vera.',
+      'Vícar queda a unos 83 km de Vera en línea recta. Nos desplazamos para la primera reunión y para conocer tu negocio o tu nave; el diseño, la puesta en marcha y los cambios posteriores se resuelven en remoto, sin que tengas que parar tu jornada. No tenemos oficina en Vícar ni en la capital: la sede es una, en Vera.',
     ],
     puntos: [
       'Ficha de Google Maps y SEO para búsquedas «cerca de mí»',
@@ -116,7 +116,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'En Adra, el cliente depende de a qué te dediques. Quien quiere comer pescado busca «dónde comer en Adra» o «pescado fresco» en el móvil, muchas veces ya cerca del puerto. El comprador de hortalizas es profesional, está en otro país y quiere ver producto, certificaciones y datos de contacto. El turista de playa y de las Albuferas busca apartamento y un plan tranquilo, con tiempo. Y el vecino de la segunda localidad del Poniente decide si compra o contrata en Adra o se va a El Ejido.',
       'Por eso la web se diseña según el público. Un restaurante o una pescadería ganan con carta digital, buenas fotos del producto, reserva de mesa y ficha de Google actualizada. Una empresa hortofrutícola, con catálogo, certificaciones a la vista y versiones en inglés, alemán o francés. Un apartamento, con galería, calendario y reserva directa. Y el comercio de barrio o el despacho profesional, con una web sencilla y una ficha que confirme dirección y horario. Lo que une a todos es que cargue rápido en el móvil.',
-      'Adra queda a unos 114 km de Vera en línea recta, así que no vamos a diario. Lo organizamos así: una visita para conocer el negocio y recoger lo que haga falta, sea el local, la nave o el alojamiento, y después trabajo en remoto con videollamadas y revisiones por fases. Es lo único que cambia respecto a un negocio de Vera; la oficina del estudio es una, y está en Vera.',
+      'Adra queda a unos 116 km de Vera en línea recta, así que no vamos a diario. Lo organizamos así: una visita para conocer el negocio y recoger lo que haga falta, sea el local, la nave o el alojamiento, y después trabajo en remoto con videollamadas y revisiones por fases. Es lo único que cambia respecto a un negocio de Vera; la oficina del estudio es una, y está en Vera.',
     ],
     puntos: [
       'Carta digital y reservas para restaurantes del puerto',
@@ -135,7 +135,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'Huércal es un municipio donde la gente vive y consume sin querer entrar en Almería para todo. Esa persona, de perfil joven y poder adquisitivo medio-alto, busca un dentista, un fisioterapeuta, una gestoría o un sitio para comer añadiendo «Huércal de Almería» o «cerca de mí», y se queda con lo primero que le inspira confianza en el móvil. Quien atiende al pueblo compite menos contra la ciudad que contra la comodidad: si no te encuentra, se va a la capital.',
       'Para un negocio de aquí eso se traduce en una ficha de Google Business trabajada, con categorías y servicios correctos, reseñas gestionadas y fotos reales, y una web que no estorbe: carga rápida, una página por servicio, teléfono y botón de cita visibles. En clínicas, además, la información de privacidad y de datos de salud debe estar bien resuelta. Para gestorías, abogados o inmobiliarias, una web corporativa clara y formularios que filtren la consulta ahorran tiempo a ambas partes.',
-      'Huércal está a unos 63 km de Vera en línea recta. Nos desplazamos para la primera reunión y para ver tu local; después el diseño, los ajustes y las mejoras se hacen en remoto, sin que tengas que cerrar la consulta ni dejar el mostrador. No hay oficina del estudio en Huércal ni en Almería: es una, en Vera. Y si prefieres empezar por videollamada, también vale.',
+      'Huércal está a unos 65 km de Vera en línea recta. Nos desplazamos para la primera reunión y para ver tu local; después el diseño, los ajustes y las mejoras se hacen en remoto, sin que tengas que cerrar la consulta ni dejar el mostrador. No hay oficina del estudio en Huércal ni en Almería: es una, en Vera. Y si prefieres empezar por videollamada, también vale.',
     ],
     puntos: [
       'Ficha de Google Business trabajada para búsquedas «cerca de mí»',
@@ -148,22 +148,22 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     ],
   },
   'berja': {
-    description: 'Diseño web en Berja para bodegas de moscatel, enoturismo, patrimonio y productores de la Sierra de Gádor: tienda online, reservas de catas y SEO local.',
-    entradilla: 'Berja es la capital de la Sierra de Gádor, con uva moscatel, vino dulce DO Málaga-Almería y la romana Vergium. Tu web debe contar ese origen con claridad y permitir reservar una cata o comprar sin intermediarios.',
-    tituloLocal: 'Contar el moscatel y la sierra a quien viene de fuera',
+    description: 'Diseño web en Berja para empresas agrícolas, comercio, hostelería rural y servicios del Poniente alto: webs rápidas, venta directa y SEO local.',
+    entradilla: 'Berja mira a la vez al campo del Poniente y a la Sierra de Gádor: agricultura, comercio de cabecera y un casco con fuentes y casas señoriales. Tu web tiene que servir al comprador de fuera y al vecino que busca cerca.',
+    tituloLocal: 'Entre los invernaderos y la sierra',
     local: [
-      'Lo que Berja tiene de singular, la uva moscatel, el vino dulce de denominación Málaga-Almería, el casco histórico y la antigua Vergium, es justo lo que un viajero cultural busca antes de decidir una escapada de interior. Ese cliente investiga: lee, compara bodegas, busca «enoturismo Almería» o «vino moscatel Berja» y reserva si encuentra información clara. A su lado está el consumidor que compra vino, almendra o aceite desde otra ciudad y el vecino que busca servicios cerca.',
-      'Para una bodega eso significa una web que explique el origen de la uva y del vino, con una página por producto, tienda online y reserva de visitas y catas con calendario. Para alojamientos, restaurantes y rutas culturales, contenido que sitúe al visitante en la sierra y sus puntos de interés. Para productores de almendra o aceite, venta directa al consumidor con fichas que cuenten el oficio. En todos los casos, fotos propias y velocidad en el móvil pesan más que los efectos.',
-      'Berja queda a unos 103 km de Vera en línea recta, así que concentramos los desplazamientos donde aportan: una visita para conocer la bodega, el alojamiento o el campo y recoger fotografías y textos sobre el terreno. El diseño, la tienda y los cambios posteriores se trabajan en remoto. No tenemos oficina en el Poniente; el estudio es uno, y está en Vera.',
+      'Berja funciona como cabecera de su entorno. La gente de los anejos sube a comprar, al médico o a hacer papeles, mientras la agricultura trabaja para almacenes y compradores que no conocen el pueblo. Queda además un público más pequeño y más curioso, el que llega por las fuentes, las casas señoriales del casco, los restos romanos de Villavieja o el camino de la sierra, y que decide desde otra ciudad.',
+      'Cada uno pide una cosa. Una explotación o una empresa auxiliar necesita explicar qué hace, con qué certificaciones y cómo se pide presupuesto. Un comercio o una clínica, que el horario y el teléfono se vean sin buscar. Un alojamiento rural, fotos propias, disponibilidad y una explicación honrada de cómo se llega. Y quien elabora aceite, almendra o conserva puede vender directo si la ficha de cada producto está bien contada.',
+      'Berja queda a unos 106 km de Vera en línea recta, así que concentramos los desplazamientos donde aportan: una visita para conocer el negocio y recoger fotografías y textos sobre el terreno. El diseño, la tienda y los cambios posteriores se trabajan en remoto. No tenemos oficina en el Poniente; el estudio es uno, y está en Vera.',
     ],
     puntos: [
-      'Reserva de visitas y catas con calendario para bodegas',
-      'Tienda online para vino, almendra y aceite de la sierra',
-      'Contenido que sitúa Vergium y la Sierra de Gádor para el viajero',
+      'Páginas separadas para el comprador profesional y el vecino',
+      'Venta directa de aceite, almendra y producto de la sierra',
+      'Ficha de Google al día para quien baja de los anejos',
     ],
     preguntas: [
-      { q: '¿Cómo se vende vino moscatel por internet desde una bodega pequeña?', a: 'Con una tienda sencilla: fichas por vino que cuenten uva, origen y maridajes, buenas fotos, envío claro y pasarela de pago segura. Conviene revisar con tu asesor los requisitos de la venta de alcohol a distancia; lo técnico lo resolvemos nosotros. Se puede empezar con pocas referencias y ampliar después.' },
-      { q: '¿Merece la pena una web de enoturismo en un municipio de interior?', a: 'Sí, porque el visitante de interior planifica y compara antes de ir. Si una bodega o un alojamiento de Berja explica bien la visita, el entorno y cómo reservar, tiene ventaja frente a quienes solo salen en plataformas. Además, una web propia te permite contar Vergium, el casco histórico y la sierra como parte de la experiencia.' },
+      { q: '¿Cómo se vende producto de la sierra por internet desde un negocio pequeño?', a: 'Con una tienda sencilla: pocas referencias, fichas que cuenten origen y formato, buenas fotos, envío claro y pago seguro. Si vendes alcohol o alimentos, conviene revisar los requisitos con tu asesor; lo técnico lo resolvemos nosotros. Se empieza con lo que ya produces y se amplía según respondan los pedidos.' },
+      { q: '¿Tiene sentido una web para un alojamiento rural de interior?', a: 'Sí, porque quien visita el interior planifica y compara antes de ir. Si explicas bien la casa, el entorno y cómo reservar, tienes ventaja frente a quien solo aparece en plataformas, y además conservas los datos de contacto de tus huéspedes para la siguiente temporada.' },
     ],
   },
   'vera': {
@@ -227,18 +227,18 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
   },
 
   'garrucha': {
-    description: 'Diseño web en Garrucha para restaurantes, marisquerías, alojamientos y servicios del puerto: carta visual, reservas directas y SEO local, a 10 km de Vera.',
+    description: 'Diseño web en Garrucha para restaurantes, marisquerías, alojamientos y servicios del puerto: carta visual, reservas directas y SEO local, a 8 km de Vera.',
     entradilla: 'Garrucha vive del puerto, la lonja y el paseo, donde la gamba roja atrae a quien viene a comer. Tu web debe enseñar la carta con buenas fotos, permitir reservar y aparecer cuando alguien busca dónde comer allí.',
     tituloLocal: 'Del puerto a la mesa: cómo te busca el cliente',
     local: [
       'El cliente de Garrucha es sobre todo quien viaja a comer. La gamba roja, la lonja y el paseo marítimo atraen turismo gastronómico de varios puntos de la península, y también a andaluces y madrileños que repiten con alojamiento en la zona. Busca en el móvil, con frases como «restaurante de pescado en Garrucha» o «gamba roja Garrucha», y decide en minutos mirando fotos y carta. Luego está el negocio local del puerto: talleres náuticos, tiendas y servicios que trabajan todo el año.',
       'Para un restaurante o marisquería, eso se traduce en una carta con fotos buenas y no un PDF, un sistema de reservas simple, la ficha de Google Maps con horarios exactos y una página que cuente de dónde viene el producto. Para hoteles y apartamentos, reserva directa en la propia web para depender menos de comisiones. Para servicios del puerto, páginas por servicio, teléfono visible y presupuesto fácil de pedir desde el móvil.',
-      'Estamos a unos 10 km en línea recta, en Vera, así que quedamos contigo en tu local o en el paseo cuando haga falta; el diseño y el desarrollo se hacen en remoto. No tenemos oficina en Garrucha, sino una en Vera. Si tu restaurante, tu tienda o tus apartamentos necesitan también soporte informático presencial, como wifi o TPV, damos servicio en Garrucha.',
+      'Estamos a unos 8 km en línea recta, en Vera, así que quedamos contigo en tu local o en el paseo cuando haga falta; el diseño y el desarrollo se hacen en remoto. No tenemos oficina en Garrucha, sino una en Vera. Si tu restaurante, tu tienda o tus apartamentos necesitan también soporte informático presencial, como wifi o TPV, damos servicio en Garrucha.',
     ],
     puntos: [
       'Carta con fotos propias y reservas desde el móvil',
       'Reserva directa para apartamentos y hoteles del paseo',
-      'A unos 10 km de Vera: reuniones en tu local',
+      'A unos 8 km de Vera: reuniones en tu local',
     ],
     preguntas: [
       { q: '¿Por qué mi restaurante de Garrucha no sale cuando buscan gamba roja?', a: 'Suele faltar una página que hable de ello con claridad: qué ofreces, de dónde viene el producto, dónde estás y cómo reservar. Con la ficha de Google bien rellena y una web con ese contenido, tu local tiene muchas más opciones de aparecer en esas búsquedas.' },
@@ -253,7 +253,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'En Mojácar compiten dos públicos. El del pueblo busca cultura, gastronomía y tiendas con encanto. El de la playa, sol, ocio y deportes acuáticos. A ellos se suman turistas y residentes del Reino Unido, Alemania, Francia y Bélgica, que planean y reservan desde casa en su idioma. Además la actividad se concentra en temporada, y justo en esos meses Booking, Airbnb y TripAdvisor copan los primeros resultados de Google.',
       'Una web para un negocio de Mojácar debe asumirlo desde el diseño. Versiones en español, inglés, alemán y francés, con textos escritos para cada mercado, no traducción automática. Páginas diferenciadas para pueblo y playa si ofreces cosas distintas. Reserva directa en tu propia web para depender menos de las plataformas, ficha de Google Business Profile completa y una web veloz en móvil. El posicionamiento se trabaja todo el año, para que en temporada ya esté en marcha.',
-      'Trabajamos desde Vera, a unos 13 km en línea recta de Mojácar, y nos desplazamos cuando la reunión lo pide. El resto, diseño y desarrollo, se hace en remoto. No tenemos oficina en Mojácar: tenemos una, en Vera. Si tu hotel, tus apartamentos o tu restaurante necesitan también soporte informático presencial, como wifi, equipos de recepción o copias de seguridad, damos servicio en Mojácar.',
+      'Trabajamos desde Vera, a unos 12 km en línea recta de Mojácar, y nos desplazamos cuando la reunión lo pide. El resto, diseño y desarrollo, se hace en remoto. No tenemos oficina en Mojácar: tenemos una, en Vera. Si tu hotel, tus apartamentos o tu restaurante necesitan también soporte informático presencial, como wifi, equipos de recepción o copias de seguridad, damos servicio en Mojácar.',
     ],
     puntos: [
       'Textos en ES, EN, DE y FR escritos para cada mercado',
@@ -293,7 +293,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'San Juan de los Terreros es una localidad costera del municipio de Pulpí, con castillo, playas de arena dorada, islotes volcánicos y un ambiente familiar. Quien llega suele ser una familia de Murcia, de Castilla o de la propia provincia que busca algo tranquilo, con Águilas y Lorca a un paso. Chiringuitos, restaurantes y apartamentos trabajan una temporada corta pero intensa, y agosto se llena casi solo.',
       'Para un negocio de aquí, la web debe empujar los meses de alrededor. Un apartamento necesita fotos reales, calendario de disponibilidad, contacto directo y una página que explique la zona y qué hacer cerca. Un chiringuito o restaurante, carta digital, horarios actualizados y ficha de Google Maps cuidada, porque mucha gente decide con la ubicación en la mano. Si ofreces actividades o visitas, una página por oferta. Y versión en inglés si recibes a extranjeros.',
-      'Trabajamos desde Vera, a unos 26 km en línea recta de San Juan de los Terreros. No tenemos oficina aquí: tenemos una, en Vera, y damos servicio en la provincia. Para arrancar o cerrar un proyecto nos desplazamos, y el resto se hace en remoto. Es un plan cómodo para un negocio de temporada: podemos dejarlo todo listo antes de que empiece, sin que tengas que cerrar un día.',
+      'Trabajamos desde Vera, a unos 22 km en línea recta de San Juan de los Terreros. No tenemos oficina aquí: tenemos una, en Vera, y damos servicio en la provincia. Para arrancar o cerrar un proyecto nos desplazamos, y el resto se hace en remoto. Es un plan cómodo para un negocio de temporada: podemos dejarlo todo listo antes de que empiece, sin que tengas que cerrar un día.',
     ],
     puntos: [
       'Reserva directa y calendario para apartamentos de temporada',
@@ -307,13 +307,13 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
   },
 
   'los-gallardos': {
-    description: 'Diseño web en Los Gallardos para inmobiliarias, hostelería, golf y servicios: webs bilingües español e inglés con SEO en ambos idiomas, a 10 km de Vera.',
-    entradilla: 'Los Gallardos tiene una nutrida comunidad británica y golf. Aquí la web debe estar bien escrita en inglés y en español, porque el cliente suele buscarlo todo en Google en su idioma antes de llamar.',
+    description: 'Diseño web en Los Gallardos para inmobiliarias, hostelería, reformas y servicios: webs bilingües español e inglés con SEO en ambos idiomas, a 11 km de Vera.',
+    entradilla: 'Los Gallardos tiene una nutrida comunidad británica. Aquí la web debe estar bien escrita en inglés y en español, porque el cliente suele buscarlo todo en Google en su idioma antes de llamar.',
     tituloLocal: 'Un municipio donde se busca en inglés',
     local: [
-      'El cliente típico de Los Gallardos no es solo el vecino que habla español. Hay una comunidad británica residente nutrida y un turismo de golf ligado al Club de Golf Valle del Este. Para estas personas, Google es la primera parada: buscan una estate agency, un restaurante con ambiente, una empresa de reformas o un servicio legal en inglés, y descartan lo que no encuentran. El municipio también tiene cítricos, y con ellos fincas y productores de proximidad.',
+      'El cliente típico de Los Gallardos no es solo el vecino que habla español. Hay una comunidad británica residente nutrida y visitantes que se mueven entre la costa y los campos de golf del Levante. Para estas personas, Google es la primera parada: buscan una estate agency, un restaurante con ambiente, una empresa de reformas o un servicio legal en inglés, y descartan lo que no encuentran. El municipio también tiene cítricos, y con ellos fincas y productores de proximidad.',
       'Cuando tu clientela cambia de idioma, la web debe hacerlo bien. Una versión en español y otra en inglés, con traducción cuidada y hreflang para que cada buscador vea su versión. Una inmobiliaria necesita fichas de propiedades con galería, filtros y formulario de contacto en ambos idiomas. Un bar o restaurante, carta en EN/ES y ficha de Google bilingüe. Un negocio de servicios, páginas por servicio con teléfono visible, pensadas para móvil, porque así llegan casi todos.',
-      'Trabajamos desde Vera, a unos 10 km en línea recta de Los Gallardos, y nos desplazamos para empezar o cerrar un proyecto. El diseño y el desarrollo se hacen en remoto, así que no tienes que dejar tu negocio. No tenemos oficina en Los Gallardos: tenemos una, en Vera. Lo que hacemos por ti es la web, su posicionamiento en los dos idiomas y su mantenimiento, con una persona al otro lado del teléfono.',
+      'Trabajamos desde Vera, a unos 11 km en línea recta de Los Gallardos, y nos desplazamos para empezar o cerrar un proyecto. El diseño y el desarrollo se hacen en remoto, así que no tienes que dejar tu negocio. No tenemos oficina en Los Gallardos: tenemos una, en Vera. Lo que hacemos por ti es la web, su posicionamiento en los dos idiomas y su mantenimiento, con una persona al otro lado del teléfono.',
     ],
     puntos: [
       'Web bilingüe ES/EN con hreflang y textos cuidados',
@@ -352,7 +352,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'Albox es la cabeza comercial del Valle del Almanzora, con unos 12.000 habitantes y un mercado tradicional los martes. Quien entra en tu negocio no es solo el vecino de la calle de al lado: vienen clientes de los pueblos de alrededor, profesionales que trabajan con el mármol de Macael y residentes extranjeros, entre ellos la comunidad británica. Casi todos buscan lo mismo en el móvil antes de moverse: «qué hay abierto», «quién me lo arregla», «dónde puedo comprar».',
       'Eso se traduce en tareas concretas. Tu ficha de Google Business Profile tiene que estar completa y con horarios al día, porque es la primera página que ve mucha gente. La web debe cargar rápido con datos móviles, mostrar teléfono y ubicación sin buscarlos, y tener una versión en inglés bien escrita, no traducida a medias, si parte de tu clientela es británica. Si vendes producto, un catálogo o una tienda sencilla te permite llegar más allá del día de mercado.',
-      'Trabajamos desde Vera, y Albox queda a unos 27 km en línea recta, así que podemos reunirnos contigo en persona cuando convenga y llevar el resto por videollamada. Además de la web, damos soporte informático presencial en Albox: si en tu comercio, taller o gestoría falla un equipo o la red, la misma persona que cuida tu web puede acercarse a verlo.',
+      'Trabajamos desde Vera, y Albox queda a unos 29 km en línea recta, así que podemos reunirnos contigo en persona cuando convenga y llevar el resto por videollamada. Además de la web, damos soporte informático presencial en Albox: si en tu comercio, taller o gestoría falla un equipo o la red, la misma persona que cuida tu web puede acercarse a verlo.',
     ],
     puntos: [
       'Versión en inglés pensada para la comunidad británica',
@@ -371,7 +371,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'En Olula del Río el mármol marca el ritmo de la economía local. Las empresas exportadoras no esperan a que alguien pase por la puerta: sus compradores son distribuidores, arquitectos y constructoras que buscan proveedor desde otro país y otro idioma, y comparan varias webs antes de escribir. Junto a ellas hay estudios de interiorismo que enseñan proyectos con este material, y el comercio y los servicios que atienden a los vecinos y a quienes trabajan en la industria.',
       'Para una marmolera, eso significa un catálogo con fichas técnicas claras (tipo de piedra, formatos, acabados), descargas en PDF, versiones en inglés y, según el mercado, en otros idiomas, y un formulario de solicitud de cotización pensado para compradores B2B. Para un estudio de interiorismo, un portfolio que cargue rápido y se vea bien en pantallas grandes y en móvil. Y para el comercio local, algo más sencillo: ficha de Google completa y la web al servicio de quien busca cerca.',
-      'Estamos en Vera, a unos 37 km de Olula del Río en línea recta, y trabajamos con empresas de la zona combinando reuniones en persona con videollamadas. Si tu equipo trabaja en nave y oficina, también ofrecemos soporte informático presencial en Olula: la web y los equipos que la alimentan, con un mismo interlocutor, sin tener que explicar tu negocio a dos empresas distintas.',
+      'Estamos en Vera, a unos 40 km de Olula del Río en línea recta, y trabajamos con empresas de la zona combinando reuniones en persona con videollamadas. Si tu equipo trabaja en nave y oficina, también ofrecemos soporte informático presencial en Olula: la web y los equipos que la alimentan, con un mismo interlocutor, sin tener que explicar tu negocio a dos empresas distintas.',
     ],
     puntos: [
       'Catálogo técnico con fichas y descargas para compradores B2B',
@@ -390,7 +390,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'El mármol blanco de Macael se conoce lejos del Almanzora, y las empresas del municipio exportan a más de 60 países. Quien las busca suele ser un arquitecto, un constructor o un distribuidor que necesita datos concretos antes de pedir una muestra. Alrededor de los marmolistas hay proveedores de maquinaria de corte, abrasivos y herramientas, que venden de empresa a empresa, y un turismo industrial ligado a las canteras y al museo del mármol.',
       'En la práctica, la web tiene que funcionar como una ficha de producto: referencias de piedra, formatos y acabados, documentación descargable y un formulario de cotización que pida lo que necesitas saber para responder. Las versiones en otros idiomas deben estar redactadas para esos mercados y posicionadas con las búsquedas que usa el comprador, no solo traducidas. Para proveedores de maquinaria, un catálogo técnico bien ordenado ahorra llamadas. Para el turismo de canteras, reservas y contenido bilingüe.',
-      'Desde nuestra oficina de Vera, Macael queda a unos 39 km en línea recta. Lo habitual es empezar con una reunión para entender tu catálogo y tus mercados, y continuar por videollamada y correo, que a una empresa exportadora le encaja mejor con el calendario de pedidos. Si hace falta algo más, nos desplazamos. Lo importante es que el catálogo salga bien explicado desde el primer día.',
+      'Desde nuestra oficina de Vera, Macael queda a unos 40 km en línea recta. Lo habitual es empezar con una reunión para entender tu catálogo y tus mercados, y continuar por videollamada y correo, que a una empresa exportadora le encaja mejor con el calendario de pedidos. Si hace falta algo más, nos desplazamos. Lo importante es que el catálogo salga bien explicado desde el primer día.',
     ],
     puntos: [
       'Fichas de material y formatos descargables para arquitectos',
@@ -409,12 +409,12 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'Las empresas de Cantoria están en la parte de la industria donde se extrae y se trabaja la piedra. Quienes las buscan son arquitectos, decoradores, constructoras y distribuidores, tanto de España como de Europa, y a menudo ya saben qué material quieren: necesitan encontrar quién lo tiene, en qué formatos y con qué acabados. Junto a las canteras hay instaladores y soladores de la comarca, y proveedores de herramientas y maquinaria para el sector.',
       'Eso pide una web que enseñe la piedra: catálogo por variedades, fichas técnicas, fotos de obra y un formulario para pedir muestras o presupuesto. Si exportas, una versión en inglés que use los términos que teclea un comprador extranjero marca la diferencia. Los instaladores y talleres ganan mucho con una galería de trabajos que cargue rápido en el móvil, porque muchos clientes la miran desde la obra. Y la ficha de Google, con tu zona de servicio bien definida, trae llamadas de la comarca.',
-      'Cantoria es de los pueblos más próximos a nuestra oficina de Vera: unos 14 km en línea recta. Eso hace fácil reunirnos en persona para ver tu catálogo, tus fotos y tu forma de vender, y seguir después a distancia. Trabajamos contigo, con tus materiales reales, para que la web describa lo que de verdad ofreces, sin textos genéricos que valdrían para cualquier empresa.',
+      'Cantoria está a unos 31 km en línea recta de nuestra oficina de Vera. Eso permite reunirnos en persona para ver tu catálogo, tus fotos y tu forma de vender, y seguir después a distancia. Trabajamos contigo, con tus materiales reales, para que la web describa lo que de verdad ofreces, sin textos genéricos que valdrían para cualquier empresa.',
     ],
     puntos: [
       'Catálogo por variedades de piedra con fichas técnicas',
       'Galería de obras rápida en móvil para instaladores y talleres',
-      'A unos 14 km de nuestra oficina de Vera: reuniones sin prisas',
+      'A unos 31 km de nuestra oficina de Vera',
     ],
     preguntas: [
       { q: '¿Una cantera necesita una web si ya vende por contactos?', a: 'Te sirve para que te encuentre quien no te conoce: arquitectos y constructoras que buscan el material en Google. Los contactos de siempre seguirán llamándote; la web añade clientes nuevos y te da una carta de presentación seria cuando alguien pregunta por ti.' },
@@ -428,7 +428,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'Purchena no es grande, pero funciona como centro de servicios de la comarca alta. Con su casco histórico y su mercado tradicional, atrae a gente de municipios vecinos como Tíjola, Serón, Bacares o Laroya. Quien busca un taller, una gestoría, un médico o dónde comer en la zona suele hacerlo desde el móvil y por cercanía, escribiendo el servicio y a veces el pueblo. A eso se suma el visitante que recorre el interior por el patrimonio.',
       'Para un negocio de aquí, lo importante es aparecer en esas búsquedas de ámbito comarcal, no solo en las de Purchena. Eso se consigue con una ficha de Google cuidada, una web que diga claramente qué haces y a qué pueblos atiendes, y teléfono, horario y cómo llegar visibles de entrada. En hostelería, una carta digital al día; en turismo, contenido sobre el casco histórico y las rutas cercanas; en servicios profesionales, un formulario de consulta sencillo.',
-      'Conocemos bien Purchena porque tenemos un cliente allí: Taller El Piñón, un taller con más de 20 años de servicio, cuya web hicimos en 2026. Vera queda a unos 42 km en línea recta y nos desplazamos al Alto Almanzora para reunirnos en persona; si prefieres, lo llevamos todo por videollamada. Tú decides cómo te viene mejor, y no hace falta que dejes el negocio para hacerlo.',
+      'Conocemos bien Purchena porque tenemos un cliente allí: Taller El Piñón, un taller con más de 20 años de servicio, cuya web hicimos en 2026. Vera queda a unos 45 km en línea recta y nos desplazamos al Alto Almanzora para reunirnos en persona; si prefieres, lo llevamos todo por videollamada. Tú decides cómo te viene mejor, y no hace falta que dejes el negocio para hacerlo.',
     ],
     puntos: [
       'SEO local pensado para Tíjola, Serón, Bacares y Laroya',
@@ -447,7 +447,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'Fines tiene un perfil muy de oficio: talleres de corte y transformación del mármol, que abastecen proyectos de construcción por toda España, y empresas de obra y movimiento de tierras. Sus clientes son constructoras, reformistas, interioristas y particulares que encargan una encimera o una solería. Casi nunca eligen por una web bonita: eligen a quien les demuestra, con fotos y datos claros, que puede hacer el trabajo, y ven antes varios resultados en Google.',
       'Por eso la web de un taller debe llevar una galería de trabajos con buenas fotos, un catálogo de acabados y formatos y un formulario de presupuesto que pida medidas y material. Para una empresa de excavaciones, lo útil es describir la maquinaria, los servicios y los municipios a los que llegas. En ambos casos conviene que la web se vea bien en el móvil: el cliente suele mirarla en plena reforma o desde el campo.',
-      'Tenemos experiencia directa con una empresa de Fines: Excavaciones Tripiana, con más de 20 años y maquinaria propia, cuya web hicimos en 2026. Vera está a unos 36 km en línea recta, así que podemos pasar por tu taller para ver el trabajo en su sitio, y después seguimos por videollamada. Con las fotos de tus trabajos y la lista de tus servicios reales construimos la web, no con imágenes de catálogo.',
+      'Tenemos experiencia directa con una empresa de Fines: Excavaciones Tripiana, con más de 20 años y maquinaria propia, cuya web hicimos en 2026. Vera está a unos 37 km en línea recta, así que podemos pasar por tu taller para ver el trabajo en su sitio, y después seguimos por videollamada. Con las fotos de tus trabajos y la lista de tus servicios reales construimos la web, no con imágenes de catálogo.',
     ],
     puntos: [
       'Galería de trabajos y catálogo de acabados para talleres',
@@ -466,7 +466,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'Serón ofrece dos tipos de cliente muy distintos. Por un lado, quien compra su jamón, que puede estar en cualquier punto de España y llega buscando por el nombre del producto o de la denominación. Por otro, el visitante que viene a la Sierra de los Filabres: senderistas, familias en casas rurales, gente que sube al castillo y busca después dónde comer. Hay además un comercio local que sirve a los vecinos y al resto del Valle del Almanzora.',
       'Para los secaderos y comercios de producto local, lo que funciona es una tienda sencilla con fotos buenas, la historia del producto y envíos claros. Una casa rural o un alojamiento se beneficia de un sistema de reservas directas, para no depender solo de intermediarios, y de fotos de la sierra y los alrededores. Los restaurantes necesitan carta digital y ficha de Google al día, y las empresas de turismo activo, información de rutas y reserva online. Con visitantes extranjeros, un idioma más ayuda.',
-      'Serón queda a unos 56 km de nuestra oficina de Vera en línea recta, así que preferimos organizar bien las visitas: una reunión en persona al principio para conocer el negocio, y el resto del trabajo por videollamada y correo, sin que eso le reste cercanía. Con las fotos y los datos de tu producto, la web se hace a tu medida.',
+      'Serón queda a unos 58 km de nuestra oficina de Vera en línea recta, así que preferimos organizar bien las visitas: una reunión en persona al principio para conocer el negocio, y el resto del trabajo por videollamada y correo, sin que eso le reste cercanía. Con las fotos y los datos de tu producto, la web se hace a tu medida.',
     ],
     puntos: [
       'Tienda online para jamón y productos locales con envío',
@@ -485,7 +485,7 @@ export const TEXTOS_PUEBLOS: Record<string, TextoPueblo> = {
     local: [
       'La clientela de Tabernas es sobre todo turista. Llega por el desierto, por el cine del oeste y por la fama de sus parques, y a menudo prepara la visita desde otro país. Busca en el móvil dónde alojarse, qué ver, dónde comer y cómo reservar, y compara. Fuera del turismo, el comercio y los servicios del municipio atienden a los vecinos, pero el flujo que mueve más negocios es el del visitante.',
       'Eso condiciona la web. Necesita varios idiomas, empezando por el inglés, y reservas o venta de entradas que funcionen sin llamadas. Un alojamiento rural o un glamping gana si tiene motor de reserva propio, para depender menos de comisiones. Un restaurante cercano a las rutas del oeste necesita carta digital y ficha de Google con horarios exactos. Las empresas de astroturismo y de rutas, calendario y reserva clara. Y todo debe cargar rápido en el móvil, que es donde decide el turista.',
-      'Vera está a unos 49 km de Tabernas en línea recta. Podemos acercarnos para conocer el negocio y después trabajamos por videollamada. Nuestra oficina es una sola, en Vera; desde ahí cubrimos el territorio y adaptamos la manera de trabajar al ritmo de cada negocio, también si el tuyo vive de temporadas. Si tienes el negocio en marcha, adaptamos los plazos para no molestarte en los días de más visitas.',
+      'Vera está a unos 51 km de Tabernas en línea recta. Podemos acercarnos para conocer el negocio y después trabajamos por videollamada. Nuestra oficina es una sola, en Vera; desde ahí cubrimos el territorio y adaptamos la manera de trabajar al ritmo de cada negocio, también si el tuyo vive de temporadas. Si tienes el negocio en marcha, adaptamos los plazos para no molestarte en los días de más visitas.',
     ],
     puntos: [
       'Reservas y entradas online, sin depender del teléfono',

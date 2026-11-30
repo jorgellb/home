@@ -1,0 +1,1084 @@
+---
+/* Landing de diseño web por municipio. Esquema del cliente (30-11-2026): dos
+   H1 («Diseño Web [Pueblo]» y «Desarrollo de Páginas Web en [Pueblo]») y seis
+   bloques con titulares que rotan entre sinónimos. Cada sección lleva texto y
+   escena propios del municipio. */
+import Sitio from '../../layouts/Sitio.astro';
+import Boton from './Boton.astro';
+import Icono from './Icono.astro';
+import IconoIso from './IconoIso.astro';
+import Migas from './Migas.astro';
+import Casos from './Casos.astro';
+import Preguntas from './Preguntas.astro';
+import Formulario from './Formulario.astro';
+import EscenaPueblo from './EscenaPueblo.astro';
+import type { NombreEscenaPueblo } from '../../lib/escenas-pueblos';
+import type { ContenidoPuebloWeb } from '../../data/servicios/pueblo-web';
+import type { NombreIcono } from './iconos';
+import { CIFRAS, PROVEEDOR, SITE } from '../../data/negocio';
+import { CONTACTO } from '../../data/navegacion';
+import { RESENAS, FICHA_GOOGLE } from '../../data/resenas';
+
+interface Props {
+  datos: ContenidoPuebloWeb;
+}
+const { datos: d } = Astro.props;
+const n = d.nombre;
+const url = `${SITE}${d.ruta}`;
+const valoracion = String(CIFRAS.valoracion).replace('.', ',');
+const whatsapp = `${CONTACTO.whatsapp}?text=${encodeURIComponent(`Hola, me interesa una página web para mi negocio de ${n}`)}`;
+const ICONO_PLATAFORMA: Record<string, NombreIcono> = {
+  WordPress: 'documento', WooCommerce: 'carrito', Shopify: 'tienda', PrestaShop: 'tienda', Astro: 'rayo',
+  'React y Next.js': 'capas', 'Node.js y Python': 'servidor', 'App web a medida': 'movil',
+};
+const ICONO_DIFERENCIA: NombreIcono[] = ['ubicacion', 'usuario', 'rayo', 'llave'];
+const indice = [
+  { href: '#empresas', t: 'Empresas y autónomos' },
+  { href: '#resenas', t: 'Reseñas' },
+  { href: '#diferencia', t: 'Qué nos diferencia' },
+  { href: '#desarrollo', t: 'Desarrollo web' },
+  { href: '#tienda', t: 'Tienda online' },
+  { href: '#seo', t: 'SEO' },
+  { href: '#preguntas', t: 'Preguntas' },
+];
+const alt: Record<NombreEscenaPueblo, string> = {
+  heroe: `Ilustración isométrica de ${n}`,
+  calle: `Calle de ${n} con empresas y autónomos que tienen página web`,
+  resenas: `Clientes dejando reseñas, con ${n} al fondo`,
+  diferencia: `Plantillas iguales frente a una web hecha para ${n}`,
+  taller: `Desarrollo de una página web para un negocio de ${n}`,
+  plataformas: `Plataformas web conectadas para negocios de ${n}`,
+  tienda: `Tienda online que envía productos desde ${n}`,
+  buscador: `Buscador con búsquedas de clientes en ${n}`,
+  mapa: `Mapa isométrico de ${n} y los municipios cercanos`,
+  dudas: `Dudas resueltas sobre páginas web en ${n}`,
+  'estructura-1': `Estructura de página web para ${d.estructuras[0]?.negocio ?? n}`,
+  'estructura-2': `Estructura de página web para ${d.estructuras[1]?.negocio ?? n}`,
+  'estructura-3': `Estructura de página web para ${d.estructuras[2]?.negocio ?? n}`,
+};
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#servicio`,
+    name: `Diseño web en ${n}`,
+    alternateName: [`Creación de páginas web en ${n}`, `Desarrollo de páginas web en ${n}`],
+    serviceType: ['Diseño web', 'Desarrollo de páginas web', 'Diseño de tiendas online', 'Posicionamiento web'],
+    description: d.seo.description,
+    url,
+    image: `${SITE}/iso/pueblo/${d.slug}/heroe.svg`,
+    provider: PROVEEDOR,
+    areaServed: { '@type': 'City', name: n, containedInPlace: { '@type': 'AdministrativeArea', name: 'Provincia de Almería' } },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `Servicios web en ${n}`,
+      itemListElement: [d.t.profesional, d.t.h1Desarrollo, d.t.plataformas, d.t.tienda, d.t.seo].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+    },
+  },
+];
+---
+
+<Sitio title={d.seo.title} description={d.seo.description} canonical={url} noindex={d.noindex} type="service" jsonLd={jsonLd}>
+  <!-- PORTADA · primer H1 -->
+  <section class="portada luces-portada">
+    <div class="contenedor portada__rejilla">
+      <div class="portada__texto">
+        <Migas items={[{ nombre: 'Diseño web', href: '/diseno-web/' }, { nombre: n }]} />
+        <h1>{d.t.h1}</h1>
+        <p class="portada__sub">{d.subtitulo.replace(/\.$/, '')}</p>
+        <p class="entradilla" set:html={d.entradilla} />
+        <div class="portada__acciones">
+          <Boton href="#contacto">Pide tu propuesta</Boton>
+          <Boton href={whatsapp} variante="secundario" icono="whatsapp" externo>WhatsApp</Boton>
+        </div>
+        <ul class="confianza">
+          <li><span class="estrellas" aria-hidden="true">★★★★★</span> <b>{valoracion}</b> en {CIFRAS.numResenas} reseñas</li>
+          <li><Icono nombre="reloj" tamano={16} /> Respuesta en <b>&lt; {CIFRAS.respuestaHoras} h</b> laborables</li>
+          <li><Icono nombre="llave" tamano={16} /> Todo a tu nombre</li>
+        </ul>
+      </div>
+      <div class="portada__escena fondo-iso">
+        <EscenaPueblo slug={d.slug} escena="heroe" alt={alt.heroe} prioridad />
+      </div>
+    </div>
+    <div class="contenedor">
+      <dl class="datos">
+        {d.datos.map((x) => (
+          <div>
+            <dt>{x.k}</dt>
+            <dd>{x.v}{x.nota && <small>{x.nota}</small>}</dd>
+          </div>
+        ))}
+      </dl>
+      <nav class="indice" aria-label="En esta página">
+        {indice.map((i) => <a href={i.href}>{i.t}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <!-- EMPRESAS Y AUTÓNOMOS -->
+  <section class="seccion seccion--blanca" id="empresas" aria-labelledby="empresas-titulo">
+    <div class="contenedor">
+      <div class="duo">
+        <div class="duo__texto">
+          <p class="antetitulo">Empresas y autónomos</p>
+          <h2 id="empresas-titulo">{d.t.profesional}</h2>
+          {d.profesional.map((t) => <p set:html={t} />)}
+          <ul class="checks">
+            {d.puntos.map((t) => <li><Icono nombre="check" tamano={18} /> <span set:html={t} /></li>)}
+          </ul>
+        </div>
+        <div class="duo__escena" data-aparece><EscenaPueblo slug={d.slug} escena="calle" alt={alt.calle} /></div>
+      </div>
+
+      {(d.negocios.length > 0 || d.nucleos.length > 0) && (
+        <div class="etiquetas-fila">
+          {d.negocios.length > 0 && (
+            <div>
+              <p class="etiquetas-fila__titulo">Páginas web para</p>
+              <ul class="etiquetas">{d.negocios.map((s) => <li>{s}</li>)}</ul>
+            </div>
+          )}
+          {d.nucleos.length > 0 && (
+            <div>
+              <p class="etiquetas-fila__titulo">También en</p>
+              <ul class="etiquetas etiquetas--verde">{d.nucleos.map((s) => <li>{s}</li>)}</ul>
+            </div>
+          )}
+        </div>
+      )}
+
+      {d.estructuras.length > 0 && (
+        <>
+          <h3 class="subtitulo">{d.t.ejemplos}</h3>
+          <ul class="ejemplos">
+            {d.estructuras.map((x, i) => (
+              <li class="ejemplo tarjeta-hover" data-aparece style={`transition-delay:${i * 80}ms`}>
+                <div class="ejemplo__escena"><EscenaPueblo slug={d.slug} escena={`estructura-${i + 1}` as NombreEscenaPueblo} alt={alt[`estructura-${i + 1}` as NombreEscenaPueblo]} /></div>
+                <div class="ejemplo__texto">
+                  <h4>{x.negocio}</h4>
+                  <ul class="paginas">{x.paginas.map((q) => <li>{q}</li>)}</ul>
+                  <p>{x.clave}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {d.sectores.length > 0 && (
+        <ul class="sectores">
+          {d.sectores.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section class="seccion resenas" id="resenas" aria-labelledby="resenas-titulo">
+    <div class="contenedor">
+      <div class="duo duo--inverso">
+        <div class="duo__texto">
+          <p class="antetitulo">Reseñas</p>
+          <h2 id="resenas-titulo">{d.t.resenas}</h2>
+          <p class="nota"><b>{valoracion}</b><span class="estrellas" aria-hidden="true">★★★★★</span><span>de media en {CIFRAS.numResenas} reseñas de Google</span></p>
+          <Boton href={FICHA_GOOGLE} variante="secundario" externo>Leer todas en Google</Boton>
+        </div>
+        <div class="duo__escena" data-aparece><EscenaPueblo slug={d.slug} escena="resenas" alt={alt.resenas} /></div>
+      </div>
+      <ul class="citas">
+        {RESENAS.map((r, i) => (
+          <li class="cita" data-aparece style={`transition-delay:${i * 90}ms`}>
+            <blockquote>«{r.texto}»</blockquote>
+            <p class="cita__autor">
+              <span class="cita__inicial" aria-hidden="true">{r.autor.charAt(0)}</span>
+              <span><b>{r.autor}</b><br />{r.web ? <a href={r.web} target="_blank" rel="noopener">{r.cargo}</a> : r.cargo}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <h3 class="subtitulo">Páginas web que puedes visitar</h3>
+      <Casos ids={d.casos} />
+    </div>
+  </section>
+
+  <!-- DIFERENCIA -->
+  <section class="seccion seccion--blanca" id="diferencia" aria-labelledby="diferencia-titulo">
+    <div class="contenedor">
+      <div class="duo">
+        <div class="duo__texto">
+          <p class="antetitulo">La diferencia</p>
+          <h2 id="diferencia-titulo">{d.t.diferencia}</h2>
+        </div>
+        <div class="duo__escena" data-aparece><EscenaPueblo slug={d.slug} escena="diferencia" alt={alt.diferencia} /></div>
+      </div>
+      <ol class="diferencias">
+        {d.diferencia.map((x, i) => (
+          <li data-aparece style={`transition-delay:${(i % 2) * 80}ms`}>
+            <IconoIso nombre={ICONO_DIFERENCIA[i % 4]} tono={(['verde', 'platano', 'tinta', 'verde'] as const)[i % 4]} tamano={60} />
+            <div><h3>{x.t}</h3><p>{x.d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- DESARROLLO · segundo H1 -->
+  <section class="desarrollo" id="desarrollo" aria-labelledby="desarrollo-titulo">
+    <div class="contenedor desarrollo__rejilla">
+      <div class="desarrollo__texto">
+        <p class="antetitulo antetitulo--claro">Creación y programación</p>
+        <h1 id="desarrollo-titulo">{d.t.h1Desarrollo}</h1>
+        {d.desarrollo.map((t) => <p set:html={t} />)}
+        <Boton href="#contacto" variante="claro">Empezar mi página web</Boton>
+      </div>
+      <div class="desarrollo__escena"><EscenaPueblo slug={d.slug} escena="taller" alt={alt.taller} /></div>
+    </div>
+  </section>
+
+  <!-- PLATAFORMAS -->
+  <section class="seccion" id="plataformas" aria-labelledby="plataformas-titulo">
+    <div class="contenedor">
+      <div class="duo duo--inverso">
+        <div class="duo__texto">
+          <p class="antetitulo">Plataformas</p>
+          <h2 id="plataformas-titulo">{d.t.plataformas}</h2>
+          <p>Ninguna plataforma vale para todos. Para qué conviene cada una en {n}, y para qué no:</p>
+        </div>
+        <div class="duo__escena" data-aparece><EscenaPueblo slug={d.slug} escena="plataformas" alt={alt.plataformas} /></div>
+      </div>
+      <ul class="plataformas">
+        {d.plataformas.map((x, i) => (
+          <li class="tarjeta-hover" data-aparece style={`transition-delay:${(i % 4) * 70}ms`}>
+            <IconoIso nombre={ICONO_PLATAFORMA[x.nombre] ?? 'codigo'} tono={i % 2 ? 'platano' : 'verde'} tamano={52} />
+            <h3>{x.nombre}</h3>
+            <p>{x.caso}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- TIENDA ONLINE -->
+  <section class="seccion tienda" id="tienda" aria-labelledby="tienda-titulo">
+    <div class="contenedor duo">
+      <div class="duo__texto">
+        <p class="antetitulo">Tienda online</p>
+        <h2 id="tienda-titulo">{d.t.tienda}</h2>
+        {d.tienda.parrafos.map((t) => <p set:html={t} />)}
+        {d.tienda.productos.length > 0 && (
+          <ul class="etiquetas etiquetas--tinta">{d.tienda.productos.map((p) => <li>{p}</li>)}</ul>
+        )}
+        <p><a class="enlace" href="/soluciones/ecommerce/">Cómo hacemos una tienda online <Icono nombre="flecha" tamano={16} /></a></p>
+      </div>
+      <div class="duo__escena" data-aparece><EscenaPueblo slug={d.slug} escena="tienda" alt={alt.tienda} /></div>
+    </div>
+  </section>
+
+  <!-- SEO -->
+  <section class="seccion seo" id="seo" aria-labelledby="seo-titulo">
+    <div class="contenedor duo duo--inverso">
+      <div class="duo__texto">
+        <p class="antetitulo antetitulo--claro">Posicionamiento web</p>
+        <h2 id="seo-titulo">{d.t.seo}</h2>
+        {d.seoLocal.parrafos.map((t) => <p set:html={t} />)}
+        {d.seoLocal.busquedas.length > 0 && (
+          <ul class="busquedas" aria-label={`Búsquedas de ejemplo en ${n}`}>
+            {d.seoLocal.busquedas.map((b) => <li><Icono nombre="buscar" tamano={16} /> {b}</li>)}
+          </ul>
+        )}
+      </div>
+      <div class="duo__escena" data-aparece><EscenaPueblo slug={d.slug} escena="buscador" alt={alt.buscador} /></div>
+    </div>
+  </section>
+
+  <!-- EL MUNICIPIO -->
+  {d.local && (
+    <section class="seccion seccion--blanca" aria-labelledby="local-titulo">
+      <div class="contenedor">
+        <div class="local">
+          <div><p class="antetitulo">{d.comarca}</p><h2 id="local-titulo">{d.local.titulo}</h2></div>
+          <div class="prosa local__texto">{d.local.parrafos.map((t) => <p set:html={t} />)}</div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CERCA -->
+  <section class="seccion" aria-labelledby="cerca-titulo">
+    <div class="contenedor duo">
+      <div class="duo__texto">
+        <p class="antetitulo">Dónde trabajamos</p>
+        <h2 id="cerca-titulo">{d.t.cerca}</h2>
+        {d.cerca.map((t) => <p set:html={t} />)}
+        <ul class="vecinos">
+          {d.vecinos.map((v) => <li><a href={v.href}><span>{v.nombre}</span><b>{v.km} km</b></a></li>)}
+        </ul>
+      </div>
+      <div class="duo__escena" data-aparece><EscenaPueblo slug={d.slug} escena="mapa" alt={alt.mapa} /></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="seccion seccion--blanca" id="preguntas" aria-labelledby="preguntas-titulo">
+    <div class="contenedor faq">
+      <div>
+        <p class="antetitulo">FAQ</p>
+        <h2 id="preguntas-titulo">{d.t.faq}</h2>
+        <div class="faq__escena"><EscenaPueblo slug={d.slug} escena="dudas" alt={alt.dudas} /></div>
+      </div>
+      <Preguntas preguntas={d.preguntas} />
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="seccion contacto" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="contenedor contacto__rejilla">
+      <div class="contacto__texto">
+        <p class="antetitulo">Hablemos</p>
+        <h2 id="contacto-titulo">Pide tu página web en {n}</h2>
+        <p class="entradilla">Cuéntanos a qué te dedicas y qué necesitas. Te respondemos con preguntas concretas y, si encaja, con una propuesta cerrada por escrito.</p>
+        <ul class="canales">
+          <li><a href={CONTACTO.telefonoHref}><IconoIso nombre="telefono" tono="verde" tamano={46} /><span><b>{CONTACTO.telefono}</b><small>Hablas con quien hace la web</small></span></a></li>
+          <li><a href={whatsapp} target="_blank" rel="noopener"><IconoIso nombre="whatsapp" tono="platano" tamano={46} /><span><b>WhatsApp</b><small>La vía más rápida</small></span></a></li>
+        </ul>
+      </div>
+      <div class="contacto__caja">
+        <Formulario servicio="web" boton="Pedir propuesta" mensajePlaceholder={`A qué te dedicas, si tienes web y qué te gustaría conseguir con la nueva en ${n}.`} />
+      </div>
+    </div>
+    <div class="contenedor servicios">
+      <h3>Más servicios en {n}</h3>
+      <ul>
+        {d.servicios.map((s) => <li><a href={s.href}><span>{s.nombre}</span><small>{s.d}</small></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <nav class="barra" aria-label="Contacto rápido">
+    <a href={CONTACTO.telefonoHref}><Icono nombre="telefono" tamano={20} /> Llamar</a>
+    <a href={whatsapp} target="_blank" rel="noopener"><Icono nombre="whatsapp" tamano={20} /> WhatsApp</a>
+    <a href="#contacto" class="barra__principal">Pedir web</a>
+  </nav>
+</Sitio>
+
+<style>
+  /* Portada */
+  .portada {
+    padding-block: clamp(1.25rem, 0.8rem + 1.6vw, 2.5rem) clamp(2.5rem, 2rem + 3vw, 4rem);
+    overflow: hidden;
+  }
+  .portada__rejilla {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .portada__texto {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .portada h1 {
+    font-size: clamp(2.7rem, 1.5rem + 5vw, 5.6rem);
+    overflow-wrap: anywhere;
+  }
+  .portada__sub {
+    font-size: var(--t-xl);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--verde);
+  }
+  .portada__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .confianza {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.3rem;
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .confianza li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .confianza :global(.icono) {
+    color: var(--verde);
+  }
+  .portada__escena {
+    width: 100%;
+    max-width: 760px;
+    justify-self: center;
+  }
+  @media (min-width: 1000px) {
+    .portada__rejilla {
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 1rem;
+    }
+    .portada__escena {
+      margin-right: -4rem;
+      width: calc(100% + 4rem);
+    }
+  }
+  .datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    margin: 2rem 0 0;
+    overflow: hidden;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-l);
+    background: var(--linea);
+  }
+  .datos div {
+    padding: 1rem 1.2rem;
+    background: var(--superficie);
+  }
+  @media (max-width: 480px) {
+    .datos {
+      grid-template-columns: 1fr 1fr;
+    }
+    .datos div:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  .datos dt {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    color: var(--tenue);
+  }
+  .datos dd {
+    margin: 0.15rem 0 0;
+    font-size: var(--t-l);
+    font-weight: 750;
+  }
+  .datos small {
+    margin-left: 0.4rem;
+    font-size: var(--t-xs);
+    font-weight: 500;
+    color: var(--tenue);
+  }
+  .indice {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .indice::-webkit-scrollbar {
+    display: none;
+  }
+  .indice a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--linea-2);
+    background: var(--superficie);
+    font-size: var(--t-s);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .indice a:hover {
+    border-color: var(--verde);
+    color: var(--verde);
+  }
+
+  /* Dos columnas texto + escena */
+  .duo {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+  }
+  .duo__texto {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .duo__texto :global(.boton) {
+    justify-self: start;
+  }
+  .duo__texto > p:not(.antetitulo):not(.nota) {
+    color: var(--tinta-2);
+    line-height: 1.7;
+  }
+  .duo__texto h2 {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+  }
+  .duo__escena {
+    width: 100%;
+    max-width: 640px;
+    justify-self: center;
+  }
+  @media (min-width: 960px) {
+    .duo {
+      grid-template-columns: 1fr 1.05fr;
+      gap: 3rem;
+    }
+    .duo--inverso {
+      grid-template-columns: 1.05fr 1fr;
+    }
+    .duo--inverso .duo__texto {
+      order: 2;
+    }
+  }
+  .checks {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+  .checks li {
+    display: flex;
+    gap: 0.55rem;
+  }
+  .checks :global(.icono) {
+    flex: none;
+    margin-top: 0.22rem;
+    color: var(--verde);
+  }
+  .etiquetas-fila {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .etiquetas-fila__titulo {
+    margin-bottom: 0.5rem;
+    font-size: var(--t-s);
+    font-weight: 700;
+    color: var(--tenue);
+  }
+  .etiquetas {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .etiquetas li {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--linea-2);
+    background: var(--fondo);
+    font-size: var(--t-s);
+    font-weight: 600;
+  }
+  .etiquetas--verde li {
+    border-color: transparent;
+    background: var(--verde-suave);
+    color: var(--verde-2);
+  }
+  .etiquetas--tinta li {
+    border-color: transparent;
+    background: var(--tinta);
+    color: #fff;
+  }
+  @media (min-width: 900px) {
+    .etiquetas-fila {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+  .subtitulo {
+    margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 1.5rem;
+    font-size: var(--t-2xl);
+  }
+  .ejemplos {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .ejemplo {
+    display: grid;
+    align-content: start;
+    overflow: hidden;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--fondo);
+  }
+  .ejemplo__escena {
+    padding: 1rem 1rem 0;
+    background: linear-gradient(180deg, #fff, var(--fondo-2));
+  }
+  .ejemplo__texto {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.25rem 1.4rem 1.5rem;
+  }
+  .ejemplo h4 {
+    font-size: var(--t-xl);
+  }
+  .ejemplo p {
+    color: var(--tinta-2);
+    font-size: var(--t-s);
+  }
+  .paginas {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.4rem;
+  }
+  .paginas li {
+    padding: 0.15rem 0.6rem;
+    border-radius: 6px;
+    background: var(--platano-suave);
+    font-size: var(--t-xs);
+    font-weight: 700;
+  }
+  @media (min-width: 1000px) {
+    .ejemplos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .sectores {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .sectores li {
+    padding: 1.4rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--fondo);
+  }
+  .sectores p {
+    margin-top: 0.5rem;
+    color: var(--tinta-2);
+    font-size: var(--t-s);
+  }
+  @media (min-width: 900px) {
+    .sectores {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Reseñas */
+  .resenas {
+    background:
+      radial-gradient(50% 60% at 100% 0%, rgba(255, 207, 63, 0.22), transparent 70%),
+      var(--fondo);
+  }
+  .nota {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.8rem;
+  }
+  .nota b {
+    font-size: 3.6rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .nota span:last-child {
+    width: 100%;
+    color: var(--tinta-2);
+  }
+  .citas {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+  .cita {
+    display: grid;
+    align-content: space-between;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+  }
+  .cita blockquote {
+    margin: 0;
+    font-size: var(--t-l);
+    font-weight: 550;
+    line-height: 1.5;
+  }
+  .cita__autor {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: var(--t-s);
+    color: var(--tenue);
+  }
+  .cita__autor b {
+    color: var(--tinta);
+  }
+  .cita__inicial {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--platano);
+    color: var(--tinta);
+    font-weight: 800;
+  }
+  @media (min-width: 900px) {
+    .citas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Diferencia */
+  .diferencias {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .diferencias li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.1rem;
+    align-items: start;
+    padding: 1.5rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--fondo);
+  }
+  .diferencias h3 {
+    font-size: var(--t-l);
+  }
+  .diferencias p {
+    margin-top: 0.4rem;
+    color: var(--tinta-2);
+  }
+  @media (min-width: 900px) {
+    .diferencias {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Desarrollo (segundo H1) */
+  .desarrollo {
+    padding-block: var(--seccion);
+    color: #fff;
+    background:
+      radial-gradient(60% 80% at 90% 10%, rgba(255, 207, 63, 0.24), transparent 65%),
+      radial-gradient(50% 70% at 0% 100%, rgba(58, 154, 107, 0.6), transparent 70%),
+      linear-gradient(150deg, #14714a, var(--verde) 55%, var(--verde-2));
+  }
+  .desarrollo__rejilla {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .desarrollo__texto {
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+  }
+  .desarrollo h1 {
+    font-size: clamp(2.3rem, 1.4rem + 3.4vw, 4.4rem);
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+  .desarrollo__texto > p:not(.antetitulo) {
+    color: #dcefe4;
+    line-height: 1.7;
+  }
+  .desarrollo__escena {
+    padding: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+    border-radius: calc(var(--radio-l) * 1.2);
+    background: #fafaf7;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5);
+  }
+  @media (min-width: 960px) {
+    .desarrollo__rejilla {
+      grid-template-columns: 1fr 1.05fr;
+      gap: 3.5rem;
+    }
+  }
+
+  /* Plataformas */
+  .plataformas {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .plataformas li {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: 1.4rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+  }
+  .plataformas h3 {
+    font-size: var(--t-l);
+  }
+  .plataformas p {
+    color: var(--tinta-2);
+    font-size: var(--t-s);
+  }
+  @media (min-width: 640px) {
+    .plataformas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1080px) {
+    .plataformas {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* Tienda */
+  .tienda {
+    background: linear-gradient(180deg, #fff6d6, #fffbee);
+  }
+  .tienda .duo__texto > p:not(.antetitulo) {
+    color: #4a4530;
+  }
+  .enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--verde);
+    font-weight: 700;
+  }
+
+  /* SEO */
+  .seo {
+    color: #fff;
+    background:
+      radial-gradient(50% 70% at 100% 20%, rgba(58, 154, 107, 0.4), transparent 70%),
+      var(--tinta);
+  }
+  .seo .duo__texto > p:not(.antetitulo) {
+    color: #cfd2c8;
+  }
+  .seo .duo__escena {
+    padding: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+    border-radius: calc(var(--radio-l) * 1.2);
+    background: #fafaf7;
+  }
+  .busquedas {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .busquedas li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.07);
+    font-size: var(--t-s);
+    font-weight: 600;
+  }
+  .busquedas :global(.icono) {
+    color: var(--platano);
+  }
+
+  /* Municipio */
+  .local {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .local h2 {
+    margin-top: 1rem;
+    font-size: var(--t-2xl);
+  }
+  .local__texto {
+    font-size: var(--t-l);
+    line-height: 1.65;
+  }
+  @media (min-width: 960px) {
+    .local {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+    }
+  }
+
+  /* Cerca */
+  .vecinos {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .vecinos a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radio);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    font-size: var(--t-s);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .vecinos a:hover {
+    border-color: var(--verde);
+  }
+  .vecinos b {
+    flex: none;
+    color: var(--verde);
+    font-size: var(--t-xs);
+  }
+  @media (min-width: 640px) {
+    .vecinos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* FAQ */
+  .faq {
+    display: grid;
+    gap: 2rem;
+  }
+  .faq h2 {
+    margin-top: 1rem;
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  }
+  .faq__escena {
+    max-width: 380px;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 960px) {
+    .faq {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+    }
+  }
+
+  /* Contacto */
+  .contacto {
+    background:
+      radial-gradient(50% 50% at 0% 20%, rgba(255, 207, 63, 0.18), transparent 70%),
+      var(--fondo);
+  }
+  .contacto__rejilla {
+    display: grid;
+    gap: 2rem;
+  }
+  .contacto__texto {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .canales {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .canales a {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    text-decoration: none;
+  }
+  .canales span {
+    display: grid;
+  }
+  .canales small {
+    color: var(--tenue);
+    font-size: var(--t-xs);
+  }
+  .contacto__caja {
+    padding: clamp(1.4rem, 1rem + 2vw, 2.5rem);
+    border-radius: calc(var(--radio-l) * 1.2);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    box-shadow: 0 2px 0 var(--linea), 0 30px 60px -40px rgba(20, 22, 15, 0.4);
+  }
+  @media (min-width: 1000px) {
+    .contacto__rejilla {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 3.5rem;
+    }
+  }
+  .servicios {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  .servicios h3 {
+    margin-bottom: 1rem;
+  }
+  .servicios ul {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .servicios a {
+    display: grid;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radio);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .servicios a:hover {
+    border-color: var(--verde);
+  }
+  .servicios small {
+    font-weight: 400;
+    color: var(--tenue);
+  }
+  @media (min-width: 760px) {
+    .servicios ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Barra fija en móvil */
+  .barra {
+    position: fixed;
+    inset-inline: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    z-index: 55;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    border-radius: 999px;
+    background: var(--tinta);
+    box-shadow: 0 16px 40px -12px rgba(20, 22, 15, 0.5);
+  }
+  .barra a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--t-s);
+    text-decoration: none;
+  }
+  .barra .barra__principal {
+    background: var(--platano);
+    color: var(--tinta);
+  }
+  @media (min-width: 900px) {
+    .barra {
+      display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    :global(.pie) {
+      padding-bottom: 5rem !important;
+    }
+  }
+</style>

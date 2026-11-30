@@ -9,7 +9,7 @@ import Puntos from '../../components/sitio/Puntos.astro';
 import Preguntas from '../../components/sitio/Preguntas.astro';
 import LlamadaFinal from '../../components/sitio/LlamadaFinal.astro';
 import { comarcas, getPueblosByComarca, comarcaSlug, pueblos } from '../../data/pueblos-almeria';
-import { esPuebloIndexable } from '../../data/pueblos-indexables';
+import { esPuebloWebIndexable } from '../../data/pueblos-indexables';
 import { COMARCAS_INFO } from '../../data/comarcas';
 import { CONTACTO } from '../../data/navegacion';
 import { PROVEEDOR, SITE } from '../../data/negocio';
@@ -83,8 +83,8 @@ const jsonLd = {
         <ul class="municipios">
           {g.pueblos.map((p) => (
             <li>
-              <a href={`/diseno-web/${p.slug}/`} class:list={['municipio', { 'municipio--destacado': esPuebloIndexable(p.slug) }]}>
-                <span class="municipio__nombre">{p.nombre}</span>
+              <a href={`/diseno-web/${p.slug}/`} class:list={['municipio', { 'municipio--destacado': esPuebloWebIndexable(p.slug) }]}>
+                <span class="municipio__nombre">Diseño web en {p.nombre}</span>
                 <span class="municipio__dato">{p.sectorPrincipal ?? (p.poblacion ? `${p.poblacion.toLocaleString('es-ES')} hab.` : g.comarca)}</span>
                 <Icono nombre="chevron" tamano={16} />
               </a>
@@ -213,12 +213,12 @@ const jsonLd = {
   .municipio__nombre {
     font-weight: 680;
   }
-  .municipio--destacado .municipio__nombre::after {
+  .municipio--destacado .municipio__nombre::before {
     content: '';
     display: inline-block;
     width: 0.45rem;
     height: 0.45rem;
-    margin-left: 0.45rem;
+    margin-right: 0.5rem;
     vertical-align: middle;
     background: var(--platano);
     transform: rotate(45deg);

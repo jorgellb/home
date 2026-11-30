@@ -1,0 +1,35 @@
+---
+/* Ilustración propia de un municipio (SVG independiente y cacheable). Las
+   medidas se calculan al construir para reservar el hueco: CLS 0. */
+import { getPuebloBySlug } from '../../data/pueblos-almeria';
+import { fichaEscena } from '../../data/pueblos-web';
+import { dibujarEscenaPueblo, type NombreEscenaPueblo } from '../../lib/escenas-pueblos';
+
+interface Props {
+  slug: string;
+  escena: NombreEscenaPueblo;
+  alt: string;
+  prioridad?: boolean;
+  class?: string;
+}
+const { slug, escena, alt, prioridad = false, class: clase } = Astro.props;
+const { ancho, alto } = dibujarEscenaPueblo(escena, fichaEscena(getPuebloBySlug(slug)!));
+---
+
+<img
+  class:list={['escena-pueblo', clase]}
+  src={`/iso/pueblo/${slug}/${escena}.svg`}
+  alt={alt}
+  width={ancho}
+  height={alto}
+  loading={prioridad ? 'eager' : 'lazy'}
+  decoding="async"
+/>
+
+<style>
+  .escena-pueblo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

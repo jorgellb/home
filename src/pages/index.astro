@@ -17,7 +17,8 @@ import LlamadaFinal from '../components/sitio/LlamadaFinal.astro';
 import { SERVICIOS } from '../data/navegacion';
 import { CIFRAS, PROVEEDOR, SITE } from '../data/negocio';
 import { comarcas, getPueblosByComarca } from '../data/pueblos-almeria';
-import { esPuebloIndexable } from '../data/pueblos-indexables';
+import { RESENAS } from '../data/resenas';
+import { esPuebloWebIndexable } from '../data/pueblos-indexables';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
@@ -58,11 +59,7 @@ const pasos = [
   { t: 'Lanzamiento y seguimiento', d: 'Publicamos, damos de alta tu ficha de Google, te enseñamos a usarla y medimos los resultados.', cuando: 'Semana 4+' },
 ];
 
-const opiniones = [
-  { texto: 'Desde el diseño de nuestra web hasta su mantenimiento, han demostrado un profesionalismo y una dedicación excepcionales.', autor: 'Ana Padilla', cargo: 'Directora, Clínica Dental Koral' },
-  { texto: 'Nuestra inmobiliaria en Vera Playa necesitaba captar clientes internacionales. El portal es impecable y recibimos contactos a diario.', autor: 'Javier Ruiz', cargo: 'Inmobiliaria, Vera Playa' },
-  { texto: 'La creación de nuestra web corporativa fue un proceso impecable. El equipo captó a la perfección nuestros valores.', autor: 'Juan Poveda', cargo: 'Empresa, Almería' },
-];
+const opiniones = RESENAS;
 
 const preguntas = [
   { q: '¿Cuánto cuesta una web?', a: '<p>Depende de lo que necesites que haga: no es lo mismo una web para que te llamen que una tienda con 500 productos. Por eso no damos una cifra a ciegas: tras la primera llamada recibes una propuesta cerrada por escrito, con el plazo y lo que incluye, y sin sorpresas después.</p>' },
@@ -72,10 +69,10 @@ const preguntas = [
   { q: '¿Y después de publicarla?', a: '<p>Puedes llevarla tú (te enseñamos) o dejarla en nuestras manos con el <a href="/soporte/">mantenimiento</a>: copias diarias, actualizaciones de seguridad y cambios cuando los necesites, sin tickets ni esperas.</p>' },
 ];
 
-const cinta = comarcas.flatMap((c) => getPueblosByComarca(c).filter((p) => esPuebloIndexable(p.slug)));
+const cinta = comarcas.flatMap((c) => getPueblosByComarca(c).filter((p) => esPuebloWebIndexable(p.slug)));
 
 const zonas = comarcas
-  .map((c) => ({ comarca: c, pueblos: getPueblosByComarca(c).filter((p) => esPuebloIndexable(p.slug)) }))
+  .map((c) => ({ comarca: c, pueblos: getPueblosByComarca(c).filter((p) => esPuebloWebIndexable(p.slug)) }))
   .filter((z) => z.pueblos.length > 0);
 
 const jsonLd = [
@@ -87,16 +84,9 @@ const jsonLd = [
     logo: `${SITE}/favicon.svg`,
     image: `${SITE}/imagenes/og-platanito-rico.png`,
     sameAs: ['https://www.instagram.com/platanitorico/', 'https://www.linkedin.com/company/platanitorico/'],
-    geo: { '@type': 'GeoCoordinates', latitude: 37.2471, longitude: -1.8673 },
+    geo: { '@type': 'GeoCoordinates', latitude: 37.2468, longitude: -1.8688 },
     foundingDate: String(CIFRAS.anioFundacion),
     areaServed: { '@type': 'AdministrativeArea', name: 'Provincia de Almería' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: String(CIFRAS.valoracion), reviewCount: String(CIFRAS.numResenas), bestRating: '5', worstRating: '1' },
-    review: opiniones.map((o) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: o.autor },
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-      reviewBody: o.texto,
-    })),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Servicios',
@@ -309,7 +299,7 @@ const jsonLd = [
           <div class="zona">
             <h3>{z.comarca}</h3>
             <ul>
-              {z.pueblos.map((p) => <li><a href={`/diseno-web/${p.slug}/`}>{p.nombre}</a></li>)}
+              {z.pueblos.map((p) => <li><a href={`/diseno-web/${p.slug}/`}>Diseño web en {p.nombre}</a></li>)}
             </ul>
           </div>
         ))}
@@ -717,8 +707,8 @@ const jsonLd = [
   .cita-grande blockquote {
     position: relative;
     margin: 0;
-    font-size: var(--t-xl);
-    font-weight: 650;
+    font-size: var(--t-l);
+    font-weight: 600;
     line-height: 1.4;
     letter-spacing: -0.015em;
   }
@@ -740,6 +730,7 @@ const jsonLd = [
   }
   .cita {
     display: grid;
+    align-content: center;
     gap: 0.9rem;
     padding: 1.5rem;
     border-radius: var(--radio-l);
