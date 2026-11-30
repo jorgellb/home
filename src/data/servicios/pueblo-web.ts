@@ -138,6 +138,7 @@ export function contenidoWebPueblo(p: Pueblo): ContenidoPuebloWeb {
   const servicios = [
     ...(it ? [{ nombre: `Informático en ${n}`, href: `${HUB_IT}${p.slug}/`, d: 'Equipos, redes y copias con visita el mismo día' }] : []),
     ...(esPuebloIndexable(p.slug) ? [{ nombre: p.slug === 'almeria' ? 'Programador web en Almería' : `Programador web en ${n}`, href: p.slug === 'almeria' ? '/programador-web/' : `/programador-web/zona/${p.slug}/`, d: 'Cambios y desarrollo sobre la web que ya tienes' }] : []),
+    { nombre: `Grabación con dron en ${n}`, href: `/audiovisual/grabacion-dron/${p.slug}/`, d: 'Fotografía y vídeo aéreo' },
     { nombre: 'Desarrollo web a medida', href: '/desarrollo-web/', d: 'Qué incluye una web hecha con nosotros' },
     { nombre: 'Tiendas online', href: '/soluciones/ecommerce/', d: 'Catálogo, pagos y envíos' },
     { nombre: 'Marketing y SEO', href: '/marketing/', d: 'Posicionamiento y fichas de Google' },

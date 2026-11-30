@@ -15,6 +15,7 @@ import { evaluar } from './src/data/programador-gate.ts';
 // del despliegue en todas las páginas hace que Google deje de fiarse del dato.
 // Actualizar a mano al cambiar el contenido de una sección.
 const REVISADO = [
+  ['/audiovisual/', '2026-12-01'],
   ['/diseno-web/', '2026-11-30'],
   ['/informatica-empresas/', '2026-11-24'],
   ['/programador-web/', '2026-11-30'],

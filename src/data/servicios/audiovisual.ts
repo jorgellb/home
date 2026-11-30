@@ -62,6 +62,17 @@ export const audiovisual: ContenidoServicio = {
     ],
   },
   casos: ['juan-alcaraz', 'murcia-production'],
+  enlaces: {
+    titulo: 'Grabación con dron, por municipio',
+    items: [
+      { nombre: 'Grabación con dron en Almería', href: '/audiovisual/grabacion-dron/', d: 'Los 97 pueblos: planos, luz y zona de vuelo' },
+      { nombre: 'Vídeo con dron en Vera', href: '/audiovisual/grabacion-dron/vera/', d: 'Casco, Vera Playa y Puerto Rey' },
+      { nombre: 'Vídeo con dron en Mojácar', href: '/audiovisual/grabacion-dron/mojacar/', d: 'Del pueblo a la playa' },
+      { nombre: 'Vídeo con dron en Roquetas de Mar', href: '/audiovisual/grabacion-dron/roquetas-de-mar/', d: 'Costa y salinas' },
+      { nombre: 'Vídeo con dron en Tabernas', href: '/audiovisual/grabacion-dron/tabernas/', d: 'Desierto y rodajes' },
+      { nombre: 'Vídeo con dron en Níjar', href: '/audiovisual/grabacion-dron/nijar/', d: 'Cabo de Gata' },
+    ],
+  },
   preguntas: [
     { q: '¿Hacen falta permisos para volar?', a: '<p>Depende de la zona y del tipo de vuelo. Nos encargamos nosotros de comprobarlo y tramitarlo, con seguro de responsabilidad civil. Tú no tienes que gestionar nada.</p>' },
     { q: '¿Se puede volar en cualquier sitio de Almería?', a: '<p>En casi toda la provincia. Hay restricciones cerca de aeropuertos, zonas militares y espacios naturales protegidos; lo valoramos caso por caso y, si hace falta, pedimos autorización.</p>' },

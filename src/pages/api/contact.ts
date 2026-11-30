@@ -89,6 +89,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const web      = String(data.get('web')      || '').trim();
   const sector   = String(data.get('sector')   || '').trim();
   const puestos  = String(data.get('puestos')  || '').trim().slice(0, 40);
+  const lugar    = String(data.get('lugar')    || '').trim().slice(0, 160);
+  const fecha    = String(data.get('fecha')    || '').trim().slice(0, 80);
   const canales  = String(data.get('canales')  || '').trim();
   const objetivo = String(data.get('objetivo') || '').trim();
 
@@ -143,6 +145,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
           ${timing  ? raw(html`<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 700;">Plazo</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${timing}</td></tr>`) : ''}
           ${web      ? raw(html`<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 700;">Web</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${web}</td></tr>`) : ''}
           ${puestos  ? raw(html`<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 700;">Equipos</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${puestos}</td></tr>`) : ''}
+          ${lugar    ? raw(html`<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 700;">Lugar de grabación</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${lugar}</td></tr>`) : ''}
+          ${fecha    ? raw(html`<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 700;">Fecha</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${fecha}</td></tr>`) : ''}
           ${sector   ? raw(html`<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 700;">Sector</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${sector}</td></tr>`) : ''}
           ${canales  ? raw(html`<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 700;">Canales activos</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${canales}</td></tr>`) : ''}
           ${objetivo ? raw(html`<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 700;">Objetivo</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${objetivo}</td></tr>`) : ''}

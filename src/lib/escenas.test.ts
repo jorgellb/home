@@ -9,6 +9,9 @@ import { PUEBLOS_WEB } from '../data/pueblos-indexables';
 import { dibujarEscenaProg, ESCENAS_PROG, type NombreEscenaProg } from './escenas-programador-local';
 import { fichaProg, PROG_LOCAL, TECS_LOCALES } from '../data/programador-local';
 import { contenidoTecnologia, contenidoZona } from '../data/servicios/programador-local';
+import { dibujarEscenaDron, ESCENAS_DRON, type NombreEscenaDron } from './escenas-dron';
+import { DRON, fichaDron } from '../data/dron';
+import { contenidoDron } from '../data/servicios/dron-local';
 
 /* Las ilustraciones isométricas sustituyen a las fotos y a los SVG hechos a
    mano de las landings antiguas: si una escena deja de generarse, la página
@@ -134,5 +137,49 @@ describe('páginas locales de programación', () => {
           textos.add(t);
         }
       }
+  });
+});
+
+describe('grabación con dron por municipio', () => {
+  it('los 97 municipios tienen texto propio completo', () => {
+    for (const p of pueblos) {
+      const d = DRON[p.slug];
+      expect(d, p.slug).toBeDefined();
+      expect(d.planos).toHaveLength(3);
+      expect(d.negocios).toHaveLength(3);
+      expect(d.preguntas.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('todas las escenas son distintas y válidas', () => {
+    const vistas = new Map<string, string>();
+    for (const p of pueblos)
+      for (const nombre of Object.keys(ESCENAS_DRON) as NombreEscenaDron[]) {
+        const { html } = dibujarEscenaDron(nombre, fichaDron(p.slug), true);
+        expect(html, `${p.slug}/${nombre}`).not.toMatch(/NaN|undefined/);
+        expect(html).not.toMatch(/&(?!amp;|lt;|gt;|quot;|#)/);
+        const dibujo = nombre + html.replace(/i[0-9a-z]+-[a-z]+\d+/g, '');
+        expect(vistas.get(dibujo), `${p.slug}/${nombre}`).toBeUndefined();
+        vistas.set(dibujo, p.slug);
+      }
+  });
+
+  it('ningún par de municipios comparte maqueta', () => {
+    const maquetas = pueblos.map((p) => JSON.stringify(contenidoDron(p).diseno));
+    expect(new Set(maquetas).size).toBe(pueblos.length);
+  });
+
+  it('dos H1 acordados, título que cabe y textos sin repetir', () => {
+    const vistos = new Set<string>();
+    for (const p of pueblos) {
+      const d = contenidoDron(p);
+      expect(d.h1).toBe(`Grabación con Dron en ${p.nombre}`);
+      expect(d.h1Video).toBe(`Fotografía y Vídeo Aéreo en ${p.nombre}`);
+      expect(`${d.seo.title} | Platanito Rico`.length, d.seo.title).toBeLessThanOrEqual(62);
+      for (const t of [d.seo.title, d.seo.description, d.texto.entradilla, d.texto.vuelo]) {
+        expect(vistos.has(t), t).toBe(false);
+        vistos.add(t);
+      }
+    }
   });
 });

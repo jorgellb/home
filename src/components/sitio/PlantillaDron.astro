@@ -1,0 +1,716 @@
+---
+/* Grabación con dron por municipio. Cada pueblo combina una portada (4), una
+   luz (5), un orden de bloques (6) y una rejilla de planos (3), además de su
+   texto y sus ocho escenas: no hay dos páginas con la misma maqueta. */
+import Sitio from '../../layouts/Sitio.astro';
+import Boton from './Boton.astro';
+import Icono from './Icono.astro';
+import IconoIso from './IconoIso.astro';
+import Migas from './Migas.astro';
+import Preguntas from './Preguntas.astro';
+import Formulario from './Formulario.astro';
+import EscenaDron from './EscenaDron.astro';
+import type { NombreEscenaDron } from '../../lib/escenas-dron';
+import { HUB_DRON, type ContenidoDron } from '../../data/servicios/dron-local';
+import { CIFRAS, PROVEEDOR, SITE } from '../../data/negocio';
+import { CONTACTO } from '../../data/navegacion';
+
+interface Props {
+  datos: ContenidoDron;
+}
+const { datos: d } = Astro.props;
+const n = d.nombre;
+const t = d.texto;
+const url = `${SITE}${d.ruta}`;
+const whatsapp = `${CONTACTO.whatsapp}?text=${encodeURIComponent(`Hola, quiero presupuesto de grabación con dron en ${n}`)}`;
+const valoracion = String(CIFRAS.valoracion).replace('.', ',');
+const entrega = ['Vídeo 4K o 5.1K', 'Horizontal y vertical', 'Fotografía aérea', 'Color y música con licencia', 'Derechos de uso para ti'];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#servicio`,
+    name: d.h1,
+    alternateName: [d.h1Video, `Empresa de drones en ${n}`, `Piloto de drones en ${n}`],
+    serviceType: ['Grabación con dron', 'Fotografía aérea', 'Vídeo aéreo'],
+    description: d.seo.description,
+    url,
+    image: `${SITE}/iso/dron/${d.slug}/heroe.svg`,
+    provider: PROVEEDOR,
+    areaServed: { '@type': 'City', name: n, containedInPlace: { '@type': 'AdministrativeArea', name: 'Provincia de Almería' } },
+  },
+];
+const planos = ['plano-1', 'plano-2', 'plano-3'] as NombreEscenaDron[];
+---
+
+<Sitio title={d.seo.title} description={d.seo.description} canonical={url} type="service" jsonLd={jsonLd}>
+  <div class={`dron luz-${d.diseno.luz}`}>
+    <!-- PORTADA · primer H1 -->
+    <section class={`portada portada--${d.diseno.portada}`}>
+      <div class="contenedor portada__rejilla">
+        <div class="portada__texto">
+          <Migas items={[{ nombre: 'Vídeo y dron', href: '/audiovisual/' }, { nombre: 'Grabación con dron', href: HUB_DRON }, { nombre: n }]} />
+          <h1>{d.h1}</h1>
+          <p class="portada__sub">{t.subtitulo.replace(/\.$/, '')}</p>
+          <p class="entradilla">{t.entradilla}</p>
+          <div class="portada__acciones">
+            <Boton href="#presupuesto">Pedir presupuesto</Boton>
+            <Boton href={whatsapp} variante="secundario" icono="whatsapp" externo>WhatsApp</Boton>
+          </div>
+          <ul class="confianza">
+            <li><span class="estrellas" aria-hidden="true">★★★★★</span> <b>{valoracion}</b> en {CIFRAS.numResenas} reseñas</li>
+            <li><Icono nombre="camara" tamano={16} /> Mavic 3 Pro, 4K y 5.1K</li>
+            <li><Icono nombre="escudo" tamano={16} /> Permisos y seguro gestionados</li>
+          </ul>
+        </div>
+        <div class="portada__escena">
+          <EscenaDron slug={d.slug} escena="heroe" alt={`Dron grabando ${n}, ilustración isométrica con visor de cámara`} prioridad />
+        </div>
+      </div>
+      <div class="contenedor">
+        <dl class="datos">{d.datos.map((x) => <div><dt>{x.k}</dt><dd>{x.v}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    {d.diseno.orden.map((b, k) => (
+      <>
+        {b === 'planos' && (
+          <section class:list={['seccion', { 'seccion--blanca': k % 2 === 0 }]} aria-labelledby="planos-titulo">
+            <div class="contenedor">
+              <div class="cabeza"><p class="antetitulo">Tomas aéreas</p><h2 id="planos-titulo">{d.t.planos}</h2></div>
+              <ul class={`planos planos--${d.diseno.planos}`}>
+                {t.planos.map((x, i) => (
+                  <li class="plano tarjeta-hover" data-aparece style={`transition-delay:${i * 80}ms`}>
+                    <div class="plano__escena"><EscenaDron slug={d.slug} escena={planos[i]} alt={`${x.t}: plano con dron en ${n}`} /></div>
+                    <div class="plano__texto"><span class="plano__n">Plano {i + 1}</span><h3>{x.t}</h3><p>{x.d}</p></div>
+                  </li>
+                ))}
+              </ul>
+              <p class="luz"><IconoIso nombre="sol" tono="platano" tamano={48} /><span><b>La luz.</b> {t.luz}</span></p>
+            </div>
+          </section>
+        )}
+
+        {b === 'empresa' && (
+          <section class:list={['seccion', { 'seccion--blanca': k % 2 === 0 }]} aria-labelledby="empresa-titulo">
+            <div class="contenedor">
+              <div class="duo">
+                <div class="duo__texto">
+                  <p class="antetitulo">Empresa de drones en {n}</p>
+                  <h2 id="empresa-titulo">{d.t.empresa}</h2>
+                  <ul class="negocios">
+                    {t.negocios.map((x) => <li><IconoIso nombre={x.icono} tono="verde" tamano={52} /><div><h3>{x.t}</h3><p>{x.d}</p></div></li>)}
+                  </ul>
+                </div>
+                <div data-aparece><EscenaDron slug={d.slug} escena="ruta" alt={`Ruta de rodaje con dron en ${n}: ${t.negocios.map((x) => x.t).join(', ')}`} /></div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {b === 'piloto' && (
+          <section class="seccion piloto" aria-labelledby="piloto-titulo">
+            <div class="contenedor">
+              <div class="duo duo--inverso">
+                <div class="duo__texto">
+                  <p class="antetitulo antetitulo--claro">Piloto de drones en {n}</p>
+                  <h2 id="piloto-titulo">{d.t.piloto}</h2>
+                  <p>{t.vuelo}</p>
+                  <h3>{d.t.mapa}</h3>
+                  <p>Comprobamos el punto exacto en el mapa de ENAIRE y pedimos o comunicamos lo que corresponda antes de despegar. Y un consejo valga quien valga: pide siempre el registro de operador y el seguro.</p>
+                </div>
+                <div class="escenas">
+                  <div class="marco" data-aparece><EscenaDron slug={d.slug} escena="equipo" alt={`Piloto de drones preparando el despegue en ${n}`} /></div>
+                  <div class="marco" data-aparece><EscenaDron slug={d.slug} escena="vuelo" alt={`Mapa de vuelo de ${n} con municipios cercanos`} /></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {b === 'video' && (
+          <section class="video" aria-labelledby="video-titulo">
+            <div class="contenedor duo">
+              <div class="duo__texto">
+                <p class="antetitulo antetitulo--claro">Foto y vídeo</p>
+                <h1 id="video-titulo">{d.h1Video}</h1>
+                <h2 class="video__sub">{d.t.montaje}</h2>
+                <ul class="entrega">{entrega.map((x) => <li><Icono nombre="check" tamano={18} /> {x}</li>)}</ul>
+                <Boton href="#presupuesto" variante="claro">Quiero mi vídeo aéreo</Boton>
+              </div>
+              <div class="marco"><EscenaDron slug={d.slug} escena="montaje" alt={`Montaje de vídeo aéreo de ${n} en horizontal y vertical`} /></div>
+            </div>
+          </section>
+        )}
+
+        {b === 'presupuesto' && (
+          <section class="seccion presupuesto" id="presupuesto" aria-labelledby="presupuesto-titulo">
+            <div class="contenedor presupuesto__rejilla">
+              <div class="presupuesto__texto">
+                <p class="antetitulo">Presupuesto grabación dron {n}</p>
+                <h2 id="presupuesto-titulo">{d.t.presupuesto}</h2>
+                <p>{t.presupuesto}</p>
+                <ul class="canales">
+                  <li><a href={CONTACTO.telefonoHref}><IconoIso nombre="telefono" tono="verde" tamano={46} /><span><b>{CONTACTO.telefono}</b><small>Hablas con quien graba</small></span></a></li>
+                  <li><a href={whatsapp} target="_blank" rel="noopener"><IconoIso nombre="whatsapp" tono="platano" tamano={46} /><span><b>WhatsApp</b><small>Manda la ubicación y listo</small></span></a></li>
+                </ul>
+              </div>
+              <div class="presupuesto__caja">
+                <Formulario
+                  servicio="audiovisual"
+                  boton="Pedir presupuesto"
+                  extra={[
+                    { name: 'lugar', label: 'Lugar de grabación', placeholder: `${n} o enlace del mapa` },
+                    { name: 'fecha', label: 'Fecha aproximada', placeholder: 'Por ejemplo, la segunda quincena de mayo' },
+                  ]}
+                  mensajePlaceholder={`Qué quieres enseñar de ${n}, para qué es el vídeo y dónde se va a ver.`}
+                />
+              </div>
+            </div>
+          </section>
+        )}
+      </>
+    ))}
+
+    <!-- FAQ -->
+    <section class="seccion seccion--blanca" aria-labelledby="faq-titulo">
+      <div class="contenedor faq">
+        <div><p class="antetitulo">FAQ</p><h2 id="faq-titulo">{d.t.faq}</h2></div>
+        <Preguntas preguntas={t.preguntas} />
+      </div>
+    </section>
+
+    <!-- CERCA -->
+    <section class="seccion" aria-labelledby="cerca-titulo">
+      <div class="contenedor">
+        <div class="cabeza"><p class="antetitulo">{d.comarca}</p><h2 id="cerca-titulo">{d.t.cerca}</h2></div>
+        <ul class="vecinos">{d.vecinos.map((v) => <li><a href={v.href}><span>{v.nombre}</span><b>{v.km} km</b></a></li>)}</ul>
+        <ul class="vecinos vecinos--otros">{d.enlaces.map((e) => <li><a href={e.href}><span>{e.nombre}<small>{e.d}</small></span></a></li>)}</ul>
+      </div>
+    </section>
+
+    <nav class="barra" aria-label="Contacto rápido">
+      <a href={CONTACTO.telefonoHref}><Icono nombre="telefono" tamano={20} /> Llamar</a>
+      <a href={whatsapp} target="_blank" rel="noopener"><Icono nombre="whatsapp" tamano={20} /> WhatsApp</a>
+      <a href="#presupuesto" class="barra__principal">Presupuesto</a>
+    </nav>
+  </div>
+</Sitio>
+
+<style>
+  /* Luces: cielo de la portada y tono de los bloques a color */
+  .luz-amanecer {
+    --cielo: linear-gradient(180deg, #ffe9d6 0%, #fff4ea 45%, var(--fondo) 100%);
+    --bloque: linear-gradient(150deg, #7a2f18, #b5442a 55%, #7a2f18);
+    --acento: #b5442a;
+  }
+  .luz-manana {
+    --cielo: linear-gradient(180deg, #e3f3ea 0%, #f3faf5 45%, var(--fondo) 100%);
+    --bloque: linear-gradient(150deg, #14714a, #0e5b3a 55%, #0a472d);
+    --acento: #0e5b3a;
+  }
+  .luz-mediodia {
+    --cielo: linear-gradient(180deg, #d9ecfb 0%, #eff7fd 45%, var(--fondo) 100%);
+    --bloque: linear-gradient(150deg, #2f5db8, #234a97 55%, #1a3873);
+    --acento: #234a97;
+  }
+  .luz-atardecer {
+    --cielo: linear-gradient(180deg, #ffe1c9 0%, #fdeaf0 45%, var(--fondo) 100%);
+    --bloque: linear-gradient(150deg, #8a3d63, #6b2d4e 55%, #4d1f38);
+    --acento: #7a3356;
+  }
+  .luz-azul {
+    --cielo: linear-gradient(180deg, #d5ddf5 0%, #eaeefa 45%, var(--fondo) 100%);
+    --bloque: linear-gradient(150deg, #2b3560, #1d2547 55%, #141a33);
+    --acento: #2b3a75;
+  }
+
+  .portada {
+    padding-block: clamp(1.25rem, 0.8rem + 1.6vw, 2.5rem) clamp(2.5rem, 2rem + 3vw, 4rem);
+    background: var(--cielo);
+    overflow: hidden;
+  }
+  .portada__rejilla {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .portada__texto {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .portada h1 {
+    font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.2rem);
+    overflow-wrap: anywhere;
+  }
+  .portada__sub {
+    font-size: var(--t-xl);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--acento);
+  }
+  .portada__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .confianza {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.3rem;
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .confianza li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .confianza :global(.icono) {
+    color: var(--acento);
+  }
+  .portada__escena {
+    width: 100%;
+    max-width: 780px;
+    justify-self: center;
+  }
+  @media (min-width: 1000px) {
+    .portada--lado .portada__rejilla {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+    .portada--inverso .portada__rejilla {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+    .portada--inverso .portada__texto {
+      order: 2;
+    }
+    .portada--centro .portada__texto {
+      justify-items: center;
+      max-width: 62rem;
+      margin-inline: auto;
+      text-align: center;
+    }
+    .portada--centro .portada__acciones,
+    .portada--centro .confianza {
+      justify-content: center;
+    }
+    .portada--centro .portada__escena {
+      max-width: 900px;
+      margin-top: -3.5rem;
+    }
+    .portada--centro h1 {
+      font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.4rem);
+    }
+    .portada--tarjeta .portada__rejilla {
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .portada--tarjeta .portada__escena {
+      grid-column: 4 / -1;
+      grid-row: 1;
+      max-width: none;
+      margin-right: -5rem;
+      width: calc(100% + 5rem);
+    }
+    .portada--tarjeta .portada__texto {
+      grid-column: 1 / 7;
+      grid-row: 1;
+      z-index: 1;
+      padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+      border-radius: calc(var(--radio-l) * 1.3);
+      border: 1px solid var(--linea);
+      background: rgba(255, 255, 255, 0.93);
+      box-shadow: var(--sombra-l);
+    }
+    .portada--tarjeta h1 {
+      font-size: clamp(2.4rem, 1.2rem + 3vw, 4rem);
+    }
+  }
+  .datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    margin: 2rem 0 0;
+    overflow: hidden;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-l);
+    background: var(--linea);
+  }
+  .datos div {
+    padding: 1rem 1.2rem;
+    background: var(--superficie);
+  }
+  .datos dt {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    color: var(--tenue);
+  }
+  .datos dd {
+    margin: 0.15rem 0 0;
+    font-size: var(--t-l);
+    font-weight: 750;
+    line-height: 1.25;
+  }
+  @media (max-width: 480px) {
+    .datos {
+      grid-template-columns: 1fr 1fr;
+    }
+    .datos div:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .cabeza {
+    display: grid;
+    gap: 1rem;
+    max-width: 56rem;
+    margin-bottom: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  }
+  .cabeza h2,
+  .duo h2,
+  .faq h2,
+  .presupuesto h2 {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+  }
+
+  /* Planos */
+  .planos {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .plano {
+    display: grid;
+    align-content: start;
+    overflow: hidden;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+  }
+  .plano__escena {
+    padding: 1rem 1rem 0;
+    background: var(--cielo);
+  }
+  .plano__texto {
+    display: grid;
+    align-content: center;
+    gap: 0.5rem;
+    padding: 1.3rem 1.5rem 1.6rem;
+  }
+  .plano__n {
+    justify-self: start;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: var(--platano);
+    font-size: var(--t-xs);
+    font-weight: 800;
+  }
+  .plano p {
+    color: var(--tinta-2);
+  }
+  @media (min-width: 900px) {
+    .planos--rejilla {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .planos--zigzag .plano {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: stretch;
+    }
+    .planos--zigzag .plano:nth-child(even) .plano__escena {
+      order: 2;
+    }
+    .planos--zigzag .plano__texto {
+      padding: 2rem 3rem;
+    }
+    .planos--zigzag .plano__escena {
+      padding: 1rem 2rem 0.5rem;
+    }
+    .planos--zigzag h3 {
+      font-size: var(--t-2xl);
+    }
+    .planos--protagonista {
+      grid-template-columns: 1.35fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    .planos--protagonista .plano:first-child {
+      grid-row: 1 / -1;
+    }
+    .planos--protagonista .plano:not(:first-child) {
+      grid-template-columns: 0.9fr 1fr;
+    }
+    .planos--protagonista .plano:not(:first-child) .plano__escena {
+      padding: 1rem 0 0.5rem 1rem;
+    }
+  }
+  .luz {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.4rem;
+    border-radius: var(--radio-l);
+    background: var(--platano-suave);
+    line-height: 1.6;
+  }
+
+  /* Dúos */
+  .duo {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+  }
+  .duo__texto {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .duo__texto :global(.boton) {
+    justify-self: start;
+  }
+  @media (min-width: 960px) {
+    .duo {
+      grid-template-columns: 1fr 1.05fr;
+      gap: 3rem;
+    }
+    .duo--inverso {
+      grid-template-columns: 1.05fr 1fr;
+    }
+    .duo--inverso .duo__texto {
+      order: 2;
+    }
+  }
+  .negocios {
+    list-style: none;
+    display: grid;
+    gap: 0.8rem;
+  }
+  .negocios li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--fondo);
+  }
+  .negocios h3 {
+    font-size: var(--t-l);
+  }
+  .negocios p {
+    margin-top: 0.25rem;
+    color: var(--tinta-2);
+    font-size: var(--t-s);
+  }
+
+  /* Piloto y vídeo */
+  .piloto,
+  .video {
+    color: #fff;
+  }
+  .piloto {
+    background:
+      radial-gradient(50% 60% at 100% 0%, rgba(255, 207, 63, 0.16), transparent 70%),
+      #14160f;
+  }
+  .piloto h3 {
+    color: #fff;
+    font-size: var(--t-xl);
+  }
+  .piloto p:not(.antetitulo) {
+    color: #d3d6cb;
+    line-height: 1.7;
+  }
+  .escenas {
+    display: grid;
+    gap: 1rem;
+  }
+  .marco {
+    padding: clamp(0.75rem, 0.5rem + 1vw, 1.4rem);
+    border-radius: calc(var(--radio-l) * 1.1);
+    background: #fafaf7;
+  }
+  .video {
+    padding-block: var(--seccion);
+    background:
+      radial-gradient(60% 80% at 90% 10%, rgba(255, 207, 63, 0.2), transparent 65%),
+      var(--bloque);
+  }
+  .video h1 {
+    font-size: clamp(2.2rem, 1.3rem + 3.4vw, 4.2rem);
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+  .video .video__sub {
+    font-size: var(--t-xl);
+    color: var(--platano);
+  }
+  .entrega {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+  .entrega li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .entrega :global(.icono) {
+    color: var(--platano);
+  }
+
+  /* Presupuesto */
+  .presupuesto {
+    background: linear-gradient(180deg, #fff6d6, #fffbee);
+  }
+  .presupuesto__rejilla {
+    display: grid;
+    gap: 2rem;
+  }
+  .presupuesto__texto {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .presupuesto__texto > p:not(.antetitulo) {
+    color: #4a4530;
+    line-height: 1.7;
+  }
+  .canales {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .canales a {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    text-decoration: none;
+  }
+  .canales span {
+    display: grid;
+  }
+  .canales small {
+    color: var(--tenue);
+    font-size: var(--t-xs);
+  }
+  .presupuesto__caja {
+    padding: clamp(1.4rem, 1rem + 2vw, 2.5rem);
+    border-radius: calc(var(--radio-l) * 1.2);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    box-shadow: 0 2px 0 var(--linea), 0 30px 60px -40px rgba(20, 22, 15, 0.4);
+  }
+  @media (min-width: 1000px) {
+    .presupuesto__rejilla {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 3.5rem;
+    }
+  }
+
+  .faq {
+    display: grid;
+    gap: 2rem;
+  }
+  .faq h2 {
+    margin-top: 1rem;
+  }
+  @media (min-width: 960px) {
+    .faq {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+    }
+  }
+  .vecinos {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .vecinos--otros {
+    margin-top: 0.75rem;
+  }
+  .vecinos a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.1rem;
+    height: 100%;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radio);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    font-size: var(--t-s);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .vecinos a:hover {
+    border-color: var(--acento);
+  }
+  .vecinos b {
+    flex: none;
+    color: var(--acento);
+    font-size: var(--t-xs);
+  }
+  .vecinos small {
+    display: block;
+    font-weight: 400;
+    color: var(--tenue);
+  }
+  @media (min-width: 640px) {
+    .vecinos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .vecinos {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .barra {
+    position: fixed;
+    inset-inline: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    z-index: 55;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    border-radius: 999px;
+    background: var(--tinta);
+    box-shadow: 0 16px 40px -12px rgba(20, 22, 15, 0.5);
+  }
+  .barra a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--t-s);
+    text-decoration: none;
+  }
+  .barra .barra__principal {
+    background: var(--platano);
+    color: var(--tinta);
+  }
+  @media (min-width: 900px) {
+    .barra {
+      display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    :global(.pie) {
+      padding-bottom: 5rem !important;
+    }
+  }
+</style>

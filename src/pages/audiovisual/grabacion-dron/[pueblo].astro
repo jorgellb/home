@@ -1,0 +1,17 @@
+---
+/* Grabación con dron por municipio: los 97. Texto propio en src/data/dron/. */
+import PlantillaDron from '../../../components/sitio/PlantillaDron.astro';
+import { pueblos, type Pueblo } from '../../../data/pueblos-almeria';
+import { DRON } from '../../../data/dron';
+import { contenidoDron } from '../../../data/servicios/dron-local';
+
+export function getStaticPaths() {
+  return pueblos.filter((p) => DRON[p.slug]).map((pueblo) => ({ params: { pueblo: pueblo.slug }, props: { pueblo } }));
+}
+
+interface Props {
+  pueblo: Pueblo;
+}
+---
+
+<PlantillaDron datos={contenidoDron(Astro.props.pueblo)} />

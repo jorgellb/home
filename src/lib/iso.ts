@@ -85,6 +85,35 @@ export interface Grupo {
   duracion?: number;
 }
 
+/* ── Aligerado de los SVG independientes ──────────────────────────────
+   Los atributos que se repiten en miles de polígonos pasan a la raíz (por
+   herencia) o a clases: el dibujo es el mismo y el archivo pesa un 30 % menos. */
+
+const FUENTE = ` font-family="system-ui,-apple-system,'Segoe UI',sans-serif"`;
+const RAIZ = ` stroke-width=".8" stroke-linejoin="round"${FUENTE}`;
+const BRILLO = 'fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"';
+
+function aligerar(marcado: string): { cuerpo: string; css: string } {
+  const pares = new Map<string, number>();
+  const patron = /(<polygon points="[^"]*") fill="(#[0-9A-Fa-f]{6})" stroke="(#[0-9A-Fa-f]{6})"/g;
+  for (const m of marcado.matchAll(patron)) pares.set(`${m[2]}|${m[3]}`, (pares.get(`${m[2]}|${m[3]}`) ?? 0) + 1);
+  const clases = new Map([...pares].filter(([, n]) => n > 2).map(([par], i) => [par, `f${i.toString(36)}`]));
+  const brilla = marcado.includes(BRILLO);
+  const cuerpo = marcado
+    .replaceAll(BRILLO, 'class="b"')
+    .replaceAll(' stroke-width=".8"', '')
+    .replaceAll(' stroke-linejoin="round"', '')
+    .replaceAll(FUENTE, '')
+    .replace(patron, (todo, ini, relleno, trazo) => {
+      const c = clases.get(`${relleno}|${trazo}`);
+      return c ? `${ini} class="${c}"` : todo;
+    });
+  const css =
+    (brilla ? '.b{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:1px}' : '') +
+    [...clases].map(([par, c]) => `.${c}{fill:${par.split('|')[0]};stroke:${par.split('|')[1]}}`).join('');
+  return { cuerpo, css };
+}
+
 let contadorEscenas = 0;
 
 /** Constructor de escenas. Acumula SVG y calcula su caja envolvente. */
@@ -157,6 +186,18 @@ export class Escena {
   /** Polígono libre (montañas, tejados, velas, cristales). */
   poli(pts: Punto3[], relleno: string, extra = '') {
     this.poligono(pts, relleno, extra);
+    return this;
+  }
+
+  /** Caja envolvente actual, en coordenadas de pantalla. */
+  limites(): [number, number, number, number] {
+    return [this.minX, this.minY, this.maxX, this.maxY];
+  }
+
+  /** Marcado 2D directo (marcos de cámara, HUD), con los puntos que ocupa. */
+  crudo(marcado: string, ocupa: [number, number][] = []) {
+    this.anotar(ocupa);
+    this.partes.push(marcado);
     return this;
   }
 
@@ -456,14 +497,16 @@ export class Escena {
     const accesible = titulo
       ? ` role="img" aria-label="${titulo.replace(/"/g, '&quot;')}"`
       : ' aria-hidden="true" focusable="false"';
-    const estilo = independiente ? `<style>${cssPara(this.partes.join(''))}</style>` : '';
+    const original = this.partes.join('');
+    const { cuerpo, css } = independiente ? aligerar(original) : { cuerpo: original, css: '' };
+    const estilo = independiente ? `<style>${cssPara(original)}${css}</style>` : '';
     const defs = this.defs.length || estilo ? `<defs>${estilo}${this.defs.join('')}</defs>` : '';
     return {
       ancho: w,
       alto: h,
       html:
         `<svg class="iso ${clase}" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}"` +
-        ` xmlns="http://www.w3.org/2000/svg"${accesible}>${defs}${this.partes.join('')}</svg>`,
+        ` xmlns="http://www.w3.org/2000/svg"${independiente ? RAIZ : ''}${accesible}>${defs}${cuerpo}</svg>`,
     };
   }
 }

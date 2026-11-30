@@ -1,0 +1,267 @@
+---
+/* Hub de grabación con dron: reúne los 97 municipios y los enlaza por comarca. */
+import Sitio from '../../../layouts/Sitio.astro';
+import Migas from '../../../components/sitio/Migas.astro';
+import Boton from '../../../components/sitio/Boton.astro';
+import Icono from '../../../components/sitio/Icono.astro';
+import Encabezado from '../../../components/sitio/Encabezado.astro';
+import Puntos from '../../../components/sitio/Puntos.astro';
+import Preguntas from '../../../components/sitio/Preguntas.astro';
+import Formulario from '../../../components/sitio/Formulario.astro';
+import EscenaDron from '../../../components/sitio/EscenaDron.astro';
+import { comarcas, comarcaSlug, getPueblosByComarca, pueblos } from '../../../data/pueblos-almeria';
+import { DRON } from '../../../data/dron';
+import { HUB_DRON, anclaDron } from '../../../data/servicios/dron-local';
+import { PROVEEDOR, SITE } from '../../../data/negocio';
+import { CONTACTO } from '../../../data/navegacion';
+
+const grupos = comarcas.map((c) => ({ comarca: c, id: comarcaSlug(c), pueblos: getPueblosByComarca(c) })).filter((g) => g.pueblos.length > 0);
+const muestras = ['mojacar', 'tabernas', 'velez-blanco'].map((s) => pueblos.find((p) => p.slug === s)!);
+
+const usos = [
+  { icono: 'sol' as const, t: 'Turismo y alojamientos', d: 'La distancia real a la playa o al sendero se entiende en cinco segundos de vuelo.' },
+  { icono: 'casa' as const, t: 'Inmobiliarias y promotoras', d: 'La parcela, los accesos y lo que hay alrededor, sin explicarlo por teléfono.' },
+  { icono: 'fabrica' as const, t: 'Obra e industria', d: 'El mismo plano repetido cada mes cuenta cómo avanza una obra mejor que un informe.' },
+  { icono: 'hoja' as const, t: 'Agricultura', d: 'Fincas, invernaderos y balsas en una sola imagen para ferias, compradores y seguros.' },
+];
+const preguntas = [
+  { q: '¿Grabáis con dron en cualquier pueblo de Almería?', a: '<p>Trabajamos en toda la provincia. Que se pueda volar depende del punto exacto: espacios protegidos, cercanía del aeropuerto, gente alrededor. Lo comprobamos en el mapa de ENAIRE antes de darte fecha.</p>' },
+  { q: '¿Quién pide los permisos?', a: '<p>Nosotros. Tú solo tienes que darnos el lugar y, si la finca o el local no son tuyos, la conformidad del propietario.</p>' },
+  { q: '¿Cómo se calcula un presupuesto de grabación con dron?', a: '<p>Por localizaciones, desplazamiento, permisos, tiempo de espera de la luz y edición. Con eso te enviamos una propuesta cerrada por escrito.</p>' },
+  { q: '¿Qué dron usáis?', a: '<p>Un DJI Mavic 3 Pro con cámara Hasselblad: 4K y 5.1K, y tres distancias focales para no acercarnos más de lo necesario.</p>' },
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Grabación con dron en Almería',
+  url: `${SITE}${HUB_DRON}`,
+  about: { '@type': 'Service', name: 'Grabación con dron', serviceType: ['Grabación con dron', 'Fotografía aérea', 'Vídeo aéreo'], provider: PROVEEDOR, areaServed: { '@type': 'AdministrativeArea', name: 'Provincia de Almería' } },
+};
+---
+
+<Sitio
+  title="Grabación con dron en Almería: foto y vídeo aéreo"
+  description={`Empresa de drones en Almería: grabación con dron, fotografía y vídeo aéreo en ${pueblos.length} pueblos. Permisos y seguro gestionados. Pide presupuesto.`}
+  canonical={`${SITE}${HUB_DRON}`}
+  type="service"
+  jsonLd={jsonLd}
+>
+  <section class="portada">
+    <div class="contenedor portada__rejilla">
+      <div class="portada__texto">
+        <Migas items={[{ nombre: 'Vídeo y dron', href: '/audiovisual/' }, { nombre: 'Grabación con dron' }]} />
+        <p class="antetitulo">Empresa de drones en Almería</p>
+        <h1>Grabación con dron en toda la provincia de <span class="subrayado">Almería</span></h1>
+        <p class="entradilla">Costa, desierto, mármol, invernaderos y nieve caben en la misma provincia, y ninguno se vuela igual. Elige tu pueblo y mira qué grabaríamos allí, con qué luz y qué hay que comprobar antes de despegar.</p>
+        <div class="portada__acciones">
+          <Boton href="#presupuesto">Pedir presupuesto</Boton>
+          <Boton href={CONTACTO.telefonoHref} variante="secundario" icono="telefono">{CONTACTO.telefono}</Boton>
+        </div>
+        <nav class="saltos" aria-label="Comarcas">{grupos.map((g) => <a href={`#${g.id}`}>{g.comarca}</a>)}</nav>
+      </div>
+      <div><EscenaDron slug="almeria" escena="heroe" alt="Dron grabando Almería, ilustración isométrica con visor de cámara" prioridad /></div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca" aria-labelledby="usos-titulo">
+    <div class="contenedor">
+      <Encabezado id="usos-titulo" antetitulo="Para qué" titulo="Fotografía y vídeo aéreo que sirve para vender" />
+      <Puntos items={usos} columnas={4} plano />
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="muestra-titulo">
+    <div class="contenedor">
+      <Encabezado id="muestra-titulo" antetitulo="Tres ejemplos" titulo="Cada pueblo pide un vuelo distinto" />
+      <ul class="muestras">
+        {muestras.map((p) => (
+          <li>
+            <a href={`${HUB_DRON}${p.slug}/`} class="tarjeta-hover">
+              <EscenaDron slug={p.slug} escena="plano-1" alt={`Plano con dron en ${p.nombre}`} />
+              <b>{DRON[p.slug].planos[0].t} · {p.nombre}</b>
+              <span>{DRON[p.slug].planos[0].d}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {grupos.map((g, n) => (
+    <section class:list={['seccion', 'comarca', { 'seccion--blanca': n % 2 === 0 }]} id={g.id} aria-labelledby={`${g.id}-titulo`}>
+      <div class="contenedor">
+        <h2 id={`${g.id}-titulo`}>Dron en {g.comarca}</h2>
+        <ul class="pueblos">
+          {g.pueblos.map((p, i) => (
+            <li><a href={`${HUB_DRON}${p.slug}/`}><b>{anclaDron(p.slug, p.nombre, i)}</b><small>{DRON[p.slug].planos[0].t}</small><Icono nombre="chevron" tamano={16} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="seccion presupuesto" id="presupuesto" aria-labelledby="presupuesto-titulo">
+    <div class="contenedor presupuesto__rejilla">
+      <div>
+        <p class="antetitulo">Presupuesto</p>
+        <h2 id="presupuesto-titulo">Presupuesto de grabación con dron</h2>
+        <p class="entradilla">Dinos dónde, para qué y cuándo. Te respondemos con lo que se puede volar allí y una propuesta cerrada por escrito.</p>
+      </div>
+      <div class="presupuesto__caja">
+        <Formulario
+          servicio="audiovisual"
+          boton="Pedir presupuesto"
+          extra={[
+            { name: 'lugar', label: 'Lugar de grabación', placeholder: 'Pueblo o enlace del mapa' },
+            { name: 'fecha', label: 'Fecha aproximada', placeholder: 'Por ejemplo, la segunda quincena de mayo' },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca" aria-labelledby="faq-titulo">
+    <div class="contenedor faq">
+      <Encabezado id="faq-titulo" antetitulo="FAQ" titulo="Preguntas sobre grabar con dron en Almería" />
+      <Preguntas preguntas={preguntas} />
+    </div>
+  </section>
+</Sitio>
+
+<style>
+  .portada {
+    padding-block: clamp(1.25rem, 0.8rem + 1.6vw, 2.5rem) clamp(2.5rem, 2rem + 3vw, 4rem);
+    background: linear-gradient(180deg, #d9ecfb 0%, #eff7fd 45%, var(--fondo) 100%);
+    overflow: hidden;
+  }
+  .portada__rejilla {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .portada__texto {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .portada h1 {
+    font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.4rem);
+  }
+  .portada__acciones,
+  .saltos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .saltos a {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--linea-2);
+    background: var(--superficie);
+    font-size: var(--t-s);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  @media (min-width: 1000px) {
+    .portada__rejilla {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+  }
+  .muestras {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .muestras a {
+    display: grid;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.25rem 1.4rem 1.5rem;
+    border-radius: var(--radio-l);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    text-decoration: none;
+  }
+  .muestras span {
+    color: var(--tinta-2);
+    font-size: var(--t-s);
+  }
+  @media (min-width: 900px) {
+    .muestras {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .comarca {
+    padding-block: calc(var(--seccion) * 0.6);
+  }
+  .comarca h2 {
+    margin-bottom: 1.25rem;
+    font-size: var(--t-2xl);
+  }
+  .pueblos {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .pueblos a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 0.75rem;
+    align-items: center;
+    height: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radio);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    text-decoration: none;
+  }
+  .pueblos a:hover {
+    border-color: var(--verde);
+  }
+  .pueblos b {
+    font-size: var(--t-s);
+  }
+  .pueblos small {
+    grid-column: 1;
+    color: var(--tenue);
+    font-size: var(--t-xs);
+  }
+  .pueblos :global(.icono) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--verde);
+  }
+  @media (min-width: 640px) {
+    .pueblos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .pueblos {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .presupuesto {
+    background: linear-gradient(180deg, #fff6d6, #fffbee);
+  }
+  .presupuesto__rejilla,
+  .faq {
+    display: grid;
+    gap: 2rem;
+  }
+  .presupuesto h2 {
+    margin: 1rem 0;
+  }
+  .presupuesto__caja {
+    padding: clamp(1.4rem, 1rem + 2vw, 2.5rem);
+    border-radius: calc(var(--radio-l) * 1.2);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+  }
+  @media (min-width: 1000px) {
+    .presupuesto__rejilla,
+    .faq {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 3.5rem;
+    }
+  }
+</style>
